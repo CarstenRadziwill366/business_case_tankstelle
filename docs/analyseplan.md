@@ -38,7 +38,7 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 |---|---|---|---|
 | 11_analyse_shop | 1 Getränkemarge · 2 Nachlässe · 3 Marge je Gruppe · 4 Temperatur · 5 Shopquote · **6 Warenkorb · 7 Wiederkehr App-Kunden** | Ertrag, Wachstum | erledigt (EK-17–EK-24, P7, P11, P12) |
 | 12_analyse_aktionen | 3 Aktionen inkl. Wäsche-Aktion: Wirkung mit Kontrollgruppe (Difference-in-Differences), Kosten, Lohnt es sich? | Wachstum | erledigt (EK-25–EK-29, P13) |
-| 13_analyse_beschaffung | Lieferquote, Fehlmengen je Lieferant/Distributor (P8) | Effizienz | offen |
+| 13_analyse_beschaffung | Lieferquote, Fehlmengen je Lieferant/Distributor (P8) | Effizienz | erledigt (EK-30–EK-32, P8) |
 | 14_analyse_oeffnung_waesche | Nachtöffnung (23-Uhr-Artefakt bereinigt), Wäsche, Flächenproduktivität (Rohertrag je m² Shopfläche, EK-11) | Effizienz | offen |
 | 15_priorisierung | alle Potenziale in € und Sicherheit, Reihenfolge | – | offen |
 | 16_export_powerbi | Sternschema nach data/model | – | offen |
