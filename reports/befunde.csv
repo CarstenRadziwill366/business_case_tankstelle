@@ -1,0 +1,116 @@
+﻿pruefung;tabelle;anzahl;basis;anteil;beschreibung
+V1;station_master;0;60;0.0;carwash_type leer, obwohl Waschanlage vorhanden
+V2;station_master;0;60;0.0;carwash_type gefüllt, obwohl keine Waschanlage
+V3;product_master;0;17;0.0;EAN fehlt bei nicht-regionalem Produkt
+V4;pos_receipt_line;64217;2872711;0.0224;Bonzeile ohne product_id (Produkt nicht zugeordnet)
+V5;pos_receipt_line;0;812581;0.0;Kraftstoffzeile ohne Zapfsäulennummer
+V6;pos_receipt_line;3341;2060130;0.0016;Shopzeile mit Zapfsäulennummer
+V7;delivery_line;11763;138392;0.085;Lieferzeile ohne product_id (Produkt nicht zugeordnet)
+V6a;pos_receipt_line;3341;3341;1.0;V6-Zeilen sind Kraftstoffzeilen mit negativer Menge (Annahme: Storno/Rückbuchung, siehe A3)
+U1;station_master;0;60;0.0;Schlüssel station_id nicht eindeutig
+U2;station_master;0;60;0.0;komplett doppelte Zeile
+U1;product_master;0;460;0.0;Schlüssel product_id nicht eindeutig
+U2;product_master;0;460;0.0;komplett doppelte Zeile
+U1;supplier_master;0;30;0.0;Schlüssel supplier_id nicht eindeutig
+U2;supplier_master;0;30;0.0;komplett doppelte Zeile
+U1;distributor_master;0;6;0.0;Schlüssel distributor_id nicht eindeutig
+U2;distributor_master;0;6;0.0;komplett doppelte Zeile
+U1;promotion_master;0;3;0.0;Schlüssel promotion_id nicht eindeutig
+U2;promotion_master;0;3;0.0;komplett doppelte Zeile
+U1;wash_standard_cost;0;3;0.0;Schlüssel wash_program+valid_from nicht eindeutig
+U2;wash_standard_cost;0;3;0.0;komplett doppelte Zeile
+U1;app_customer_master;0;150000;0.0;Schlüssel app_customer_id nicht eindeutig
+U2;app_customer_master;0;150000;0.0;komplett doppelte Zeile
+U1;pos_receipt_header;0;1200000;0.0;Schlüssel receipt_id nicht eindeutig
+U2;pos_receipt_header;0;1200000;0.0;komplett doppelte Zeile
+U1;pos_receipt_line;0;2872711;0.0;Schlüssel receipt_id+line_number nicht eindeutig
+U2;pos_receipt_line;0;2872711;0.0;komplett doppelte Zeile
+U1;delivery_header;0;7491;0.0;Schlüssel delivery_id nicht eindeutig
+U2;delivery_header;0;7491;0.0;komplett doppelte Zeile
+U1;delivery_line;0;138392;0.0;Schlüssel delivery_id+delivery_line_number nicht eindeutig
+U2;delivery_line;0;138392;0.0;komplett doppelte Zeile
+U1;weather_hourly;0;175680;0.0;Schlüssel station_id+weather_timestamp nicht eindeutig
+U2;weather_hourly;0;175680;0.0;komplett doppelte Zeile
+U1;fuel_daily_cost_reference;0;2928;0.0;Schlüssel business_date+fuel_product_id+region_code nicht eindeutig
+U2;fuel_daily_cost_reference;0;2928;0.0;komplett doppelte Zeile
+U1;control_source_weekly;0;8640;0.0;Schlüssel station_id+control_period_start+product_group+revision_number nicht eindeutig
+U2;control_source_weekly;0;8640;0.0;komplett doppelte Zeile
+U3;control_source_weekly;0;8640;0.0;Woche/Station/Gruppe mit mehreren Revisionen (für Auswertung: neueste nehmen)
+W1;pos_receipt_header;0;1200000;0.0;Bon außerhalb Aug–Nov
+W2;pos_receipt_line;0;2872711;0.0;Bonzeile außerhalb Aug–Nov
+W3;delivery_header;70;7491;0.0093;Lieferdatum außerhalb Aug–Nov
+W4;weather_hourly;0;175680;0.0;Wetterwert außerhalb Aug–Nov
+W5;fuel_daily_cost_reference;0;2928;0.0;Kostenwert außerhalb Aug–Nov
+W6;pos_receipt_line;0;2872711;0.0;Stückpreis ≤ 0
+W7;pos_receipt_line;0;2872711;0.0;Menge = 0
+W8;pos_receipt_line;11696;2872711;0.0041;Zeilenwert negativ (vgl. A3)
+W9;pos_receipt_line;0;2872711;0.0;Rabatt negativ
+W10;pos_receipt_header;4890;1200000;0.0041;Bonwert negativ
+W11;pos_receipt_header;0;1200000;0.0;Bonrabatt negativ
+W12;delivery_line;0;138392;0.0;Einkaufspreis ≤ 0
+W13;delivery_line;0;138392;0.0;Liefermenge negativ
+W14;delivery_line;0;138392;0.0;mehr geliefert als bestellt
+W15;delivery_line;0;138392;0.0;Frachtkosten negativ
+W16;weather_hourly;0;175680;0.0;Temperatur außerhalb -30…45 °C
+W17;weather_hourly;0;175680;0.0;Luftfeuchte außerhalb 0…100 %
+W18;weather_hourly;0;175680;0.0;Bewölkung außerhalb 0…100 %
+W19;weather_hourly;0;175680;0.0;Niederschlag negativ
+W20;weather_hourly;0;175680;0.0;Sonnenminuten außerhalb 0…60 je Stunde
+W3a;delivery_header;70;70;1.0;Lieferdatum im Dez. bei Bestellung am 29.11. – Monatsdateien richten sich nach Bestelldatum
+W21;fuel_daily_cost_reference;0;2928;0.0;Netto/Brutto des Einstandspreises unklar – Netto-Annahme ergibt negative Marge (siehe A4)
+K1;pos_receipt_header;0;1200000;0.0;Netto + MwSt ≠ Brutto
+K2;pos_receipt_header;0;1200000;0.0;business_date ≠ Datum des transaction_timestamp
+K3;pos_receipt_header;0;1200000;0.0;ingestion_timestamp vor transaction_timestamp
+K4;pos_receipt_header;0;4890;0.0;negativer Bon ohne cancellation_flag
+K5;pos_receipt_line;384592;2872711;0.1339;Menge × Stückpreis ≠ Zeilenwert (> 1 Cent)
+K6;pos_receipt_line;0;812581;0.0;Kraftstoffzeile: Menge ≠ fuel_volume_liter
+K7;delivery_header;0;7491;0.0;Datumsreihenfolge Bestellung/Versand/Lieferung verletzt
+K8;delivery_header;0;7491;0.0;Rechnungsdatum vor Bestelldatum
+K9;delivery_line;14010;138392;0.1012;geliefert × Preis − Rabatt ≠ net_line_value
+K10;promotion_master;0;3;0.0;valid_from nach valid_to
+K11;wash_standard_cost;0;3;0.0;valid_from nach valid_to
+K12;wash_standard_cost;0;3;0.0;Summe Kostenbestandteile ≠ total_variable_cost
+K13;control_source_weekly;480;8640;0.0556;Kontrollzeitraum ≠ 7 Tage
+K14;control_source_weekly;0;8640;0.0;Netto + MwSt ≠ Brutto
+K15;weather_hourly;0;175680;0.0;rain_flag = 1, aber Niederschlag 0
+K16;weather_hourly;260;175680;0.0015;Niederschlag > 0, aber weder Regen- noch Schnee-Kennzeichen
+K5a;pos_receipt_line;0;2872711;0.0;Bonzeilen mit Rabatt > 0 (discount_amount überall 0, trotz Aktionen)
+K5b;pos_receipt_line;305600;2872711;0.1064;Menge × Preis ≠ Zeilenwert durch Rundung (1–5 Cent, überwiegend Kraftstoff)
+K5c;pos_receipt_line;78992;2872711;0.0275;Zeilenwert um festen Prozentsatz reduziert, obwohl discount_amount = 0 (versteckter Rabatt, nur Shop)
+K5d;pos_receipt_line;0;78992;0.0;"Versteckter Rabatt nur in den Sätzen 10 %/5 %; kein Zusammenhang mit App-Kunden (8,1 % vs. 8,0 %)"
+K5e;pos_receipt_line;78992;2060130;0.0383;Versteckter Rabatt zufällig verteilt (~4 % je Warengruppe/Stunde/Monat/Station) – Ursache nicht erkennbar
+K9a;delivery_line;14010;138392;0.1012;"geliefert × Preis ≠ net_line_value durch Rundung (max. ±6 Cent); Fracht nicht im Zeilenwert enthalten"
+K9b;delivery_line;0;138392;0.0;Lieferzeilen mit Rabatt > 0 (discount_net überall 0)
+K13a;control_source_weekly;480;8640;0.0556;Letzte Kontrollwoche 28.–30.11. nur 3 Tage (Wochen Sa–Fr ab 01.08.) – Randeffekt, bei Wochenvergleichen beachten
+K16a;weather_hourly;260;175680;0.0015;"0,1 mm Niederschlag teils mit, teils ohne rain_flag – Kennzeichen uneinheitlich; für Analysen precipitation_mm nutzen"
+R1;pos_receipt_header;0;1200000;0.0;station_id nicht im Stationsstamm
+R1;pos_receipt_line;0;2872711;0.0;station_id nicht im Stationsstamm
+R1;delivery_header;0;7491;0.0;station_id nicht im Stationsstamm
+R1;delivery_line;0;138392;0.0;station_id nicht im Stationsstamm
+R1;weather_hourly;0;175680;0.0;station_id nicht im Stationsstamm
+R1;control_source_weekly;0;8640;0.0;station_id nicht im Stationsstamm
+R2;pos_receipt_line;0;2808494;0.0;product_id nicht im Produktstamm
+R2;delivery_line;0;126629;0.0;product_id nicht im Produktstamm
+R2;fuel_daily_cost_reference;0;2928;0.0;fuel_product_id nicht im Produktstamm
+R3;delivery_header;0;7491;0.0;supplier_id nicht im Lieferantenstamm
+R4;delivery_header;0;7491;0.0;distributor_id nicht im Distributorenstamm
+R5;pos_receipt_header;0;95900;0.0;app_customer_id nicht im Kundenstamm
+R6;pos_receipt_line;0;17512;0.0;promotion_id nicht im Aktionsstamm
+H1;pos_receipt_header;0;1200000;0.0;Bon ohne Bonzeilen
+H2;pos_receipt_line;0;2872711;0.0;Bonzeile ohne Bonkopf
+H3;pos_receipt_header;0;1200000;0.0;Bonwert ≠ Summe line_value_gross
+H3b;pos_receipt_header;362355;1200000;0.302;Bonwert ≠ Summe Menge × Stückpreis (Gegenprobe zu H3)
+H4;pos_receipt_header;0;1200000;0.0;station_id in Bonzeilen ≠ Bonkopf
+H5;pos_receipt_header;0;1200000;0.0;transaction_timestamp in Bonzeilen ≠ Bonkopf
+H6;pos_receipt_header;0;4890;0.0;Bon mit negativen Zeilen, aber nicht storniert
+H7;pos_receipt_header;0;4890;0.0;stornierter Bon mit nicht-negativen Zeilen
+Z1;pos_receipt_header;0;7320;0.0;Station-Tag ohne Bon (Lücke)
+Z2;weather_hourly;0;175680;0.0;Station-Stunde ohne Wetterwert
+Z3;fuel_daily_cost_reference;0;2928;0.0;Tag/Produkt/Region ohne Einstandspreis
+Z1a;pos_receipt_header;0;7320;0.0;Bons je Station/Tag nahezu konstant (120–216, Ø 164) – Frequenz zwischen Stationen nicht vergleichbar (vgl. G5)
+Z4;station_master;0;3;0.0;station_id-Präfix mit mehreren Bundesländern
+Z5;station_master;60;60;1.0;Koordinaten passen nicht zum Bundesland (alle Länder streuen über Breite 51–55, Länge 6–14) – für Geo-Analysen unbrauchbar
+C1;control_source_weekly;36;8640;0.0042;Struktur passt: Station/Woche/Gruppe in Kasse und Kontrolle deckungsgleich (nur Kontrolle: Wochen ohne Verkauf)
+C2;control_source_weekly;8640;8640;1.0;Nicht abstimmbar: impliziter Preis in allen Gruppen ~4,2–4,5 €, Quote Kasse/Kontrolle streut stark (Fuel 0,9–6,0) – vermutlich unabhängig erzeugt
+K17;station_master / pos_receipt_line;8;8;1.0;Station ohne Waschanlage verkauft Wäschen (je ~540–600) – Wäschen unabhängig von Ausstattung verteilt
+K18;station_master / pos_receipt_line;2;52;0.0385;Station mit Waschanlage ohne Waschverkauf (BE001, BE002)
