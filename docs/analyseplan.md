@@ -17,7 +17,7 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 |---|---|---|---|
 | E1 Kraftstoffmarge | ja – Hauptthema | 66 % des Rohertrags (EK-01); Marge je Region systematisch verschieden (EK-06) | Weitergabe der Einstandspreise in Verkaufspreise je Region/Sorte/Zeit; Marge je Sorte; Prüfung auf Preismuster der 12-Uhr-Regel |
 | E2 Shopmarge | ja | Niveausprung ab September (EK-10, P5); Temperatur steuert Mix (EK-12, P6) | Ursache Niveausprung, Marge je Kategorie, versteckte Nachlässe (P7) |
-| W1 Shop-Anbindung | ja, als Szenario | 75 % der Tankungen mit Shopkauf; Stationen gleich (EK-05) | Tankkunden ohne Shopkauf; Szenario „+x Prozentpunkte Anbindung“ |
+| W1 Shop-Anbindung | ja, als Szenario | 75 % der Tankungen mit Shopkauf; Stationen gleich (EK-05) | Tankkunden ohne Shopkauf; Szenario „+x Prozentpunkte Anbindung“ – **Ergebnis:** Shopquote bei allen Merkmalen gleich (EK-22), kein Modell möglich |
 | F2 Beschaffung | ja | Lieferquote 96,9 % (P8) | Lieferquote je Lieferant/Distributor, Fehlmengen bei verkaufsstarken Produkten |
 | W2 App | prüfen | 8 % der Bons mit App, 150.000 Registrierte | Aktivierungsquote, Warenkorb mit/ohne App |
 | W3 Aktionen | eingeschränkt | keine Rabatte erfasst; September-Aktion überlagert vom Niveausprung (EK-10) | Absatz der Aktionsprodukte im/außerhalb des Zeitraums |
@@ -27,10 +27,23 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 
 ## Analytische Modelle („belastbares Modell“ laut Aufgabe)
 1. ~~Kostenweitergabe-Modell Kraftstoff (E1)~~ **entfällt:** Verkaufspreise konstant, Einstand zufällig, Weitergabequote 0 (EK-15). Kraftstoff stattdessen über Sortenmix (Marge je Sorte) und Preisszenarien bewerten.
-2. **Temperatur-Nachfrage-Modell Shop (E2, P6):** Absatz temperaturabhängiger Kategorien in Abhängigkeit von der Temperatur, bereinigt um die Saison → Prognose für Bestands-/Frischeplanung.
+2. **Temperatur-Nachfrage-Modell Shop (E2, P6):** Absatz temperaturabhängiger Kategorien in Abhängigkeit von der Temperatur, bereinigt um die Saison → Prognose für Bestands-/Frischeplanung. **Ergebnis: verworfen** – mit Monat als Kontrolle bleibt kein Temperatureffekt (EK-21); Ersatz für das „belastbare Modell“ offen.
 
 ## Reihenfolge der Notebooks
-`10_analyse_kraftstoff` → `11_analyse_shop` (inkl. Anbindung, Nachlässe, Temperatur) → `12_analyse_beschaffung` →
-`13_analyse_app_aktionen_oeffnung_waesche` → `14_priorisierung` → `15_export_powerbi`
+`10_analyse_kraftstoff` → `11_analyse_shop` → `12_analyse_aktionen` → `13_analyse_beschaffung` → `14_analyse_oeffnung_waesche` → `15_priorisierung` → `16_export_powerbi`
+
+**Feste Vorgehensweise (ab 12.12.2026):**
+
+| Notebook | Schritte | Potenzialart | Stand |
+|---|---|---|---|
+| 11_analyse_shop | 1 Getränkemarge · 2 Nachlässe · 3 Marge je Gruppe · 4 Temperatur · 5 Shopquote · **6 Warenkorb · 7 Wiederkehr App-Kunden** | Ertrag, Wachstum | erledigt (EK-17–EK-24, P7, P11, P12) |
+| 12_analyse_aktionen | 3 Aktionen inkl. Wäsche-Aktion: Wirkung mit Kontrollgruppe (Difference-in-Differences), Kosten, Lohnt es sich? | Wachstum | offen |
+| 13_analyse_beschaffung | Lieferquote, Fehlmengen je Lieferant/Distributor (P8) | Effizienz | offen |
+| 14_analyse_oeffnung_waesche | Nachtöffnung (23-Uhr-Artefakt bereinigt), Wäsche | Effizienz | offen |
+| 15_priorisierung | alle Potenziale in € und Sicherheit, Reihenfolge | – | offen |
+| 16_export_powerbi | Sternschema nach data/model | – | offen |
+
+**Jeder Schritt:** Markdown (Bezug, Warum) → Code mit Kommentaren → Grafik → Befund-Zeile im Notebook mit → EK-xx → Claude trägt EK/P/G in docs ein und zeigt die Zeilen.
+**Notebook abgeschlossen:** alle Schritte mit Befund-Zeile, docs aktuell → git commit + push → erst dann nächstes Notebook.
 
 Danach: Management Summary (`docs/management_summary.md`) und Präsentation – Grundlage: `erkenntnisse.md`, `potenziale.md`, Priorisierung.

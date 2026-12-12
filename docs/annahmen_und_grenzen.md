@@ -12,6 +12,8 @@
 | A7 | Fracht (freight_cost) kommt zum Warenwert hinzu: Einstandskosten = net_line_value + freight_cost | Befund K9a: Fracht ist nicht im Zeilenwert enthalten | Shopmarge (E2) zu hoch, falls Fracht unberücksichtigt bleibt |
 | A8 | purchase_unit wird ignoriert; Einkaufspreis und -menge gelten je Stück | Alle 426 Produkte in „case“ und „piece“ geliefert, Preis identisch, Mengen gleich groß; Einkaufspreis plausibel unter Netto-Verkaufspreis | Shop-Einstand wäre bei echten Kartons um Faktor Kartongröße falsch |
 | A9 | Szenarien Kraftstoff: Menge je Tankung bleibt beim Sortenwechsel gleich; Marge je Liter der Zielsorte unverändert; Preisszenario ohne Mengenreaktion (Obergrenze) plus Verlustschwelle; Hochrechnung 4 Monate → Jahr × 365/122 (Aug–Nov als repräsentativ angenommen). **Herleitung der Stufen:** Reichweite App-Coupon aus den Daten (8 % der Liter). Annahmequoten 10/25/40 % und Wechselanteile 5/10/20 % **ohne externe Quelle frei gewählt** als niedrige/mittlere/hohe Stufe zur Sensitivität – keine Aussage über die tatsächliche Wirkung. Preisstufen +0,5/+1/+2 ct bewusst klein gewählt: an einer Tankstelle schwankt der Preis laut Statista ohnehin um bis zu 10 ct je Tag | keine Preiselastizität und keine Wechselquoten in den Daten (EK-15, EK-16) | Potenziale P9/P10 über- oder unterschätzt; deshalb Spannen und Pilot-Empfehlung |
+| A10 | Shop-Einstand je Produkt und Monat = Einkaufspreis der Lieferungen desselben Bestellmonats (inkl. Fracht); ohne Lieferung im Monat Durchschnitt über den Zeitraum (1,2 % der Shoppositionen) | Bestände/Lagerdauer unbekannt (G4) – Ware wird vereinfachend im Monat des Einkaufs verkauft | Bei Lagerdauer > 1 Monat wirken Einkaufspreisänderungen später als dargestellt |
+| A11 | Szenario Reaktivierung (P12): Reaktivierte Kunden kaufen danach so oft wie heute aktive (4,04 Bons/Jahr) mit gleichem Rohertrag je Bon (5,41 €); alle Käufe zusätzlich, keine Verlagerung von Nicht-App-Käufen; Quoten 5/10/20 % frei gewählt; Couponkosten nicht abgezogen | Ergebnis ist eine Obergrenze |
 
 ## Grenzen (G)
 | Nr | Grenze | Folge für die Analyse |
@@ -29,6 +31,9 @@
 | G11 | Stationen nahezu homogen; Stationstyp, Bundesland, Öffnungsmodell erklären kaum Unterschiede (EK-05) | Benchmarking zwischen Stationen liefert kaum Potenzial; Fokus auf Muster innerhalb der Stationen und Szenarien |
 | G12 | Öffnungsmodell („24x7“ / „extended“) zeigt sich nicht in den Verkäufen – auch „extended“-Stationen verkaufen nachts (EK-07) | Öffnungszeiten-Potenzial nur als Szenario (Nachtertrag × Kostenannahme), keine Bestätigung aus den Daten |
 | G13 | Kraftstoffpreise konstant, Einstandspreise täglich zufällig ohne Zusammenhang zum Vortag; kein Preismuster innerhalb des Tages (12-Uhr-Regel nicht abgebildet) (EK-14, EK-15) | Keine Preiselastizität und keine Kostenweitergabe schätzbar; Preispotenziale nur als Szenario mit Annahme konstanter Menge |
+| G14 | `nachlass_implizit` erfasst nur Abweichungen über 5 ct (Schutz vor Rundung) – 5 %-Nachlässe auf Artikel unter 1 € fallen heraus (EK-19) | Nachlasssumme leicht unterschätzt, vor allem die 5 %-Gruppe; Größenordnung bleibt gleich |
+| G15 | Shopabsatz folgt festen Monatsniveaus; innerhalb eines Monats keine Wirkung der Temperatur (EK-21) | Kein Wettermodell möglich; nur 4 Monate → Saison nicht von Einzeleffekten (z. B. Getränkepreis, EK-17) trennbar |
+| G16 | App-Bons sind den Kunden zufällig zugeordnet (Poisson, EK-24); Wertsegment ohne Bezug zum Kaufverhalten | Keine Kundenanalyse (Wiederkehr, Kundenwert, Segmentierung) möglich; Reaktivierung nur als Szenario |
 
 ## Datenwünsche (D)
 | Nr | Benötigte Daten | Wofür |
