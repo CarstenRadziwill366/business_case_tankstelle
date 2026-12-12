@@ -40,7 +40,7 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 | 12_analyse_aktionen | 3 Aktionen inkl. Wäsche-Aktion: Wirkung mit Kontrollgruppe (Difference-in-Differences), Kosten, Lohnt es sich? | Wachstum | erledigt (EK-25–EK-29, P13) |
 | 13_analyse_beschaffung | Lieferquote, Fehlmengen je Lieferant/Distributor (P8) | Effizienz | erledigt (EK-30–EK-32, P8) |
 | 14_analyse_oeffnung_waesche | Nachtöffnung (23 Uhr in zwei Varianten), Wäsche, Flächenproduktivität (Rohertrag je m² Shopfläche, EK-11) | Effizienz | erledigt (EK-33–EK-36, P1, P14–P16) |
-| 15_priorisierung | alle Potenziale in € und Sicherheit, Reihenfolge | – | offen |
+| 15_priorisierung | alle Potenziale in € und Sicherheit, Reihenfolge | – | erledigt (EK-37, Priorisierung in potenziale.md) |
 | 16_export_powerbi | Sternschema nach data/model | – | offen |
 
 **Jeder Schritt:** Markdown (Bezug, Warum) → Code mit Kommentaren → Grafik → Befund-Zeile im Notebook mit → EK-xx → Claude trägt EK/P/G in docs ein und zeigt die Zeilen.

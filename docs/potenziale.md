@@ -20,3 +20,14 @@ Beobachtungen aus Datenqualität und Feature-Erstellung, die in der Analyse gepr
 | P14 | Nachts (0–5 Uhr) nur 3–17 € Rohertrag je Station-Stunde (EK-33) | **Nachtschließung Shop (Kraftstoff/Wäsche per Automat):** 0–5 Uhr, 60 Stationen: **3,0 / 4,3 / 5,6 Mio. €/Jahr** bei 25 / 35 / 45 € Kosten je besetzter Stunde; komplett schließen 2,2 / 3,5 / 4,9 Mio. €; 22–5 Uhr bis 7,4 Mio. €. Konservativ (nur 39 24x7-Stationen, falls „extended“ heute schon nachts schließen, komplett zu, 25 €/h): ~1,4 Mio. € | F1; EK-33, EK-34; A13; `14_analyse_oeffnung_waesche`, Schritt 2 | beziffert – Szenario; Sicherheit gering (Kosten je Stunde frei gewählt, tatsächliche Nachtbesetzung unbekannt, Automatenkosten und Kundenverlust nicht berücksichtigt) → Personal- und Öffnungsdaten anfordern, Pilot an wenigen Stationen |
 | P15 | Premium-Wäsche bringt 10,10 € Rohertrag, Basic 5,35 € (+4,75 €); Programm-Mix seit Monaten je ⅓ (EK-28, EK-35) | **Upsell Basic → Premium** mit echtem Anreiz (kleinerer Preisabstand, Hinweis an Kasse/Säule/App): 10 / 20 / 30 % der Basic-Wäschen (frei gewählt) → **17.000 / 34.000 / 51.000 €/Jahr** (vor Kosten des Anreizes) | E3; EK-28, EK-35; `14_analyse_oeffnung_waesche`, Schritt 3 | beziffert – Szenario; Sicherheit gering (Wechselquote nicht belegt; PROMO02 ohne Anreiz ohne Wirkung) → Test mit Kontrollstationen |
 | P16 | Shop-Rohertrag je Station ~97.000 €/Jahr unabhängig von der Fläche (80–220 m²); je m² 1.211 € bei 80 m², 441 € bei 220 m² (EK-36) | **Fläche anders nutzen bzw. bei Umbau verkleinern:** 3.500 m² über 80 m² netzweit × 100 / 150 / 200 € Kosten je m² und Jahr (frei gewählt) → **350.000 / 525.000 / 700.000 €/Jahr** | E2; EK-11, EK-36; A14; `14_analyse_oeffnung_waesche`, Schritt 4 | beziffert – Obergrenze; Sicherheit gering (Flächenkosten unbekannt, D1; Fläche bestehender Shops kurzfristig nicht veränderbar) → langfristig bei Umbau/Neubau |
+
+## Priorisierung (Notebook 15, EK-37)
+
+| Stufe | Potenziale | Wert (mittel, €/Jahr) | Begründung |
+|---|---|---|---|
+| 1 – sofort umsetzen | P11 Getränkepreise, P7 Nachlässe | ~480 T€ | Betrag aus Daten belegt, ohne Test umsetzbar |
+| 2 – Daten anfordern, Pilot mit Kontrollstationen | P14 Nachtschließung, P10 Kraftstoffpreis, P12 App-Reaktivierung | ~5,1 Mio. € (Spanne 1,9–7,3 Mio. €) | Größte Beträge, aber an frei gewählten Annahmen; P13 (Testdesign, Rabatte erfassen) als Methode |
+| 3 – mitnehmen | P8 Lieferquote (Tabak zuerst), P15 Wäsche-Upsell, P9 Premium-Kraftstoff, P1 BE001/BE002 klären | ~120 T€ | Klein, einfach, teils mit Test |
+| 4 – langfristig | P16 Shopfläche | ~525 T€ | Nur bei Umbau/Neubau oder Umnutzung |
+
+Hinweis: Summen nur bedingt addierbar (P9/P10 betreffen beide Kraftstoff, P12/P14 hängen über die Öffnungszeiten zusammen).
