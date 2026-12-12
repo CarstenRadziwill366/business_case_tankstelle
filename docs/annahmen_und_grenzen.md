@@ -34,6 +34,7 @@
 | G14 | `nachlass_implizit` erfasst nur Abweichungen über 5 ct (Schutz vor Rundung) – 5 %-Nachlässe auf Artikel unter 1 € fallen heraus (EK-19) | Nachlasssumme leicht unterschätzt, vor allem die 5 %-Gruppe; Größenordnung bleibt gleich |
 | G15 | Shopabsatz folgt festen Monatsniveaus; innerhalb eines Monats keine Wirkung der Temperatur (EK-21) | Kein Wettermodell möglich; nur 4 Monate → Saison nicht von Einzeleffekten (z. B. Getränkepreis, EK-17) trennbar |
 | G16 | App-Bons sind den Kunden zufällig zugeordnet (Poisson, EK-24); Wertsegment ohne Bezug zum Kaufverhalten | Keine Kundenanalyse (Wiederkehr, Kundenwert, Segmentierung) möglich; Reaktivierung nur als Szenario |
+| G17 | PROMO03 (Energy-Combo) hat keine gekennzeichneten Verkäufe; Aktionsrabatte sind nicht erfasst (discount_amount leer) (EK-25) | PROMO03 nur indirekt über Absatz bewertbar; Aktionskosten nur über Preisvergleich Aktions- vs. Normalpositionen schätzbar |
 
 ## Datenwünsche (D)
 | Nr | Benötigte Daten | Wofür |
