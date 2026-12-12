@@ -17,6 +17,7 @@
 | A12 | Szenario Fehlmengen (P8, EK-31): Eine nicht gelieferte Menge wäre sonst zum normalen Rohertrag je Stück verkauft worden. Im 100-%-Fall führt jede Fehlmenge zu einem verlorenen Verkauf; 25/50 % (frei gewählt) berücksichtigen Puffer-Bestand, Ausweichkäufe auf andere Produkte und Nachlieferung. Bestände sind nicht in den Daten | Ergebnis ist eine Spanne mit Obergrenze 73.400 €/Jahr; die Anteile je Warengruppe hängen nicht von der Quote ab |
 | A13 | Szenario Nachtschließung (P14): Kosten je besetzter Stunde 25 / 35 / 45 € (Personal inkl. Nachtzuschlag, Energie; frei gewählt); alle 60 Stationen heute nachts besetzt; bei „nur Shop zu“ laufen Tankautomat und Waschanlage ohne Personal weiter, ohne Kundenverlust und ohne Automatenkosten; 23 Uhr wie gemessen bzw. nach Glockenkurve (EK-33); Hochrechnung × 365 Tage | Ergebnis hängt fast vollständig von den Kosten ab; Obergrenze für 60 Stationen |
 | A14 | Szenario Fläche (P16): Fläche über der kleinsten Shopgröße (80 m²) bringt keinen Mehrertrag und verursacht 100 / 150 / 200 € Kosten je m² und Jahr (Miete/Pacht, Energie, Reinigung; frei gewählt); Einsparung nur, wenn Fläche abgegeben oder umgenutzt werden kann | Obergrenze, langfristig |
+| A15 | Priorisierung P7: 25 / 50 / 100 % der versteckten Nachlässe sind ungewollt (frei gewählt; Rest z. B. Personal- oder Stammkundenrabatt) | Spanne 19–76 T€/Jahr statt nur Obergrenze 76 T€ |
 
 ## Grenzen (G)
 | Nr | Grenze | Folge für die Analyse |
