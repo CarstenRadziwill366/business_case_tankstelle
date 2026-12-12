@@ -21,7 +21,7 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 | F2 Beschaffung | ja | Lieferquote 96,9 % (P8) | Lieferquote je Lieferant/Distributor, Fehlmengen bei verkaufsstarken Produkten |
 | W2 App | prüfen | 8 % der Bons mit App, 150.000 Registrierte | Aktivierungsquote, Warenkorb mit/ohne App |
 | W3 Aktionen | eingeschränkt | keine Rabatte erfasst; September-Aktion überlagert vom Niveausprung (EK-10) | Absatz der Aktionsprodukte im/außerhalb des Zeitraums |
-| F1 Öffnungszeiten | nur Szenario | Öffnungsmodell ohne Wirkung (EK-07); 23-Uhr-Artefakt (EK-09); keine Kosten (G1) | bereinigter Nachtertrag vs. angenommene Kosten |
+| F1 Öffnungszeiten | nur Szenario | Öffnungsmodell ohne Wirkung (EK-07); auffälliger 23-Uhr-Wert (EK-09, Ursache offen); keine Kosten (G1) | bereinigter Nachtertrag vs. angenommene Kosten |
 | E3 Wäsche | stark eingeschränkt | unabhängig von Ausstattung und Wetter (G10, EK-12) | Marge je Wäsche, P1 als Hinweis |
 | Standortmodell | in alter Form nicht | Stationsmerkmale erklären nichts (EK-05, EK-11) | ersetzt durch die zwei Modelle unten |
 
@@ -39,7 +39,7 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 | 11_analyse_shop | 1 Getränkemarge · 2 Nachlässe · 3 Marge je Gruppe · 4 Temperatur · 5 Shopquote · **6 Warenkorb · 7 Wiederkehr App-Kunden** | Ertrag, Wachstum | erledigt (EK-17–EK-24, P7, P11, P12) |
 | 12_analyse_aktionen | 3 Aktionen inkl. Wäsche-Aktion: Wirkung mit Kontrollgruppe (Difference-in-Differences), Kosten, Lohnt es sich? | Wachstum | erledigt (EK-25–EK-29, P13) |
 | 13_analyse_beschaffung | Lieferquote, Fehlmengen je Lieferant/Distributor (P8) | Effizienz | erledigt (EK-30–EK-32, P8) |
-| 14_analyse_oeffnung_waesche | Nachtöffnung (23-Uhr-Artefakt bereinigt), Wäsche, Flächenproduktivität (Rohertrag je m² Shopfläche, EK-11) | Effizienz | offen |
+| 14_analyse_oeffnung_waesche | Nachtöffnung (23 Uhr in zwei Varianten), Wäsche, Flächenproduktivität (Rohertrag je m² Shopfläche, EK-11) | Effizienz | erledigt (EK-33–EK-36, P1, P14–P16) |
 | 15_priorisierung | alle Potenziale in € und Sicherheit, Reihenfolge | – | offen |
 | 16_export_powerbi | Sternschema nach data/model | – | offen |
 

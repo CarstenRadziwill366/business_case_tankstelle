@@ -15,6 +15,8 @@
 | A10 | Shop-Einstand je Produkt und Monat = Einkaufspreis der Lieferungen desselben Bestellmonats (inkl. Fracht); ohne Lieferung im Monat Durchschnitt über den Zeitraum (1,2 % der Shoppositionen) | Bestände/Lagerdauer unbekannt (G4) – Ware wird vereinfachend im Monat des Einkaufs verkauft | Bei Lagerdauer > 1 Monat wirken Einkaufspreisänderungen später als dargestellt |
 | A11 | Szenario Reaktivierung (P12): Reaktivierte Kunden kaufen danach so oft wie heute aktive (4,04 Bons/Jahr) mit gleichem Rohertrag je Bon (5,41 €); alle Käufe zusätzlich, keine Verlagerung von Nicht-App-Käufen; Quoten 5/10/20 % frei gewählt; Couponkosten nicht abgezogen | Ergebnis ist eine Obergrenze |
 | A12 | Szenario Fehlmengen (P8, EK-31): Eine nicht gelieferte Menge wäre sonst zum normalen Rohertrag je Stück verkauft worden. Im 100-%-Fall führt jede Fehlmenge zu einem verlorenen Verkauf; 25/50 % (frei gewählt) berücksichtigen Puffer-Bestand, Ausweichkäufe auf andere Produkte und Nachlieferung. Bestände sind nicht in den Daten | Ergebnis ist eine Spanne mit Obergrenze 73.400 €/Jahr; die Anteile je Warengruppe hängen nicht von der Quote ab |
+| A13 | Szenario Nachtschließung (P14): Kosten je besetzter Stunde 25 / 35 / 45 € (Personal inkl. Nachtzuschlag, Energie; frei gewählt); alle 60 Stationen heute nachts besetzt; bei „nur Shop zu“ laufen Tankautomat und Waschanlage ohne Personal weiter, ohne Kundenverlust und ohne Automatenkosten; 23 Uhr wie gemessen bzw. nach Glockenkurve (EK-33); Hochrechnung × 365 Tage | Ergebnis hängt fast vollständig von den Kosten ab; Obergrenze für 60 Stationen |
+| A14 | Szenario Fläche (P16): Fläche über der kleinsten Shopgröße (80 m²) bringt keinen Mehrertrag und verursacht 100 / 150 / 200 € Kosten je m² und Jahr (Miete/Pacht, Energie, Reinigung; frei gewählt); Einsparung nur, wenn Fläche abgegeben oder umgenutzt werden kann | Obergrenze, langfristig |
 
 ## Grenzen (G)
 | Nr | Grenze | Folge für die Analyse |
@@ -47,3 +49,4 @@
 | D5 | Längere Historie | Trends, Saisonalität |
 | D6 | Spaltenbeschreibungen (Data Dictionary) | Eindeutige Interpretation (z. B. Rabatt in line_value_gross?) |
 | D7 | Abstimmbare Kontrollquelle (z. B. Tagesabschluss Kasse / Buchhaltung) mit dokumentierten Einheiten | Vollständigkeit und Richtigkeit der Kassendaten belegen |
+| D8 | Einlösedaten Wäsche (Waschkarte/Gutschein: wo verkauft, wo eingelöst) und bestätigte Ausstattung je Station | Klären, ob Wäschen an Stationen ohne Anlage Gutscheinverkäufe sind oder Zuordnungsfehler (G10, EK-35); erst dann Stationsvergleiche und Ausbau-/Reaktivierungsentscheidungen |
