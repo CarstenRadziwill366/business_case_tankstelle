@@ -1,0 +1,70 @@
+table dim_aktion
+	lineageTag: 89b0a4b0-d92f-41a6-acc4-d71d818de029
+
+	column promotion_id
+		dataType: string
+		lineageTag: f4a60c0a-ec80-4b74-ba83-379374538111
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_name
+		dataType: string
+		lineageTag: d094dce9-8bfc-4fd6-b951-9acbd492a0ec
+		summarizeBy: none
+		sourceColumn: promotion_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_type
+		dataType: string
+		lineageTag: 0ad1e62a-5dd5-432f-84e8-9c1c22d22a68
+		summarizeBy: none
+		sourceColumn: promotion_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: cdc9cc00-08f7-49c1-aebe-75b555a5651f
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		variation Variation
+			isDefault
+			relationship: c4571d7a-3c5b-4ab2-a277-a973d4143bbd
+			defaultHierarchy: LocalDateTable_812ac581-8f83-49b1-95c2-12da6828a201.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valid_to
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 9d6351e1-2d7d-4237-b264-ebe1971d20b7
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		variation Variation
+			isDefault
+			relationship: 38289fda-3e53-4a39-be25-178e47eb2983
+			defaultHierarchy: LocalDateTable_ac555c07-b51f-4558-bae6-914e468e0770.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_aktion = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_aktion.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"promotion_id", type text}, {"promotion_name", type text}, {"promotion_type", type text}, {"valid_from", type date}, {"valid_to", type date}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,104 @@
+relationship 381092d5-47c3-4e86-91ed-b0af7789d64e
+	fromColumn: fact_bonposition.station_id
+	toColumn: dim_station.station_id
+
+relationship 02ced3d1-0389-43ee-a1cc-4094e8ba1eaa
+	fromColumn: fact_bonposition.datum
+	toColumn: dim_datum.datum
+
+relationship 4d860eab-78c2-40b1-87de-78f08b841f7d
+	fromColumn: fact_bonposition.stunde
+	toColumn: dim_stunde.stunde
+
+relationship 88816034-cb20-497f-8b99-b861aacbc0bc
+	fromColumn: fact_bonposition.product_id
+	toColumn: dim_produkt.product_id
+
+relationship c976fb73-6a54-451a-8c3b-29a0ba143830
+	fromColumn: fact_bonposition.promotion_id
+	toColumn: dim_aktion.promotion_id
+
+relationship 11f93903-c59c-4f63-84bf-a9661d52752c
+	fromColumn: fact_bonposition.receipt_id
+	toColumn: dim_bon.receipt_id
+
+relationship aee1126d-240d-4166-805f-c1f9f646c35f
+	fromColumn: dim_bon.app_customer_id
+	toColumn: dim_app_kunde.app_customer_id
+
+relationship 1c9b276f-8f97-4850-899c-fb05681f2ab6
+	fromColumn: fact_lieferposition.station_id
+	toColumn: dim_station.station_id
+
+relationship b5babfd1-3acc-4b6b-af85-5a0750685842
+	fromColumn: fact_lieferposition.datum
+	toColumn: dim_datum.datum
+
+relationship 6864c10f-97c9-4dad-8b5b-0c18513cbac6
+	fromColumn: fact_lieferposition.product_id
+	toColumn: dim_produkt.product_id
+
+relationship 369b6fe6-7f2a-4055-807b-853bde96e610
+	fromColumn: fact_lieferposition.delivery_id
+	toColumn: dim_lieferung.delivery_id
+
+relationship 7c15dacf-943e-45d1-a1f3-2025d091acf0
+	fromColumn: dim_lieferung.supplier_id
+	toColumn: dim_lieferant.supplier_id
+
+relationship c7ebb63a-a266-44e9-a9f3-86ca58818b1b
+	fromColumn: dim_lieferung.distributor_id
+	toColumn: dim_distributor.distributor_id
+
+relationship aac08685-4ed1-426d-9494-ccbbdef82cca
+	fromColumn: fact_wetter.station_id
+	toColumn: dim_station.station_id
+
+relationship 7602c1fd-0ffd-4067-a810-31002ef1412a
+	fromColumn: fact_wetter.datum
+	toColumn: dim_datum.datum
+
+relationship 52711614-a019-4152-abd3-4c121161ee6c
+	fromColumn: fact_wetter.stunde
+	toColumn: dim_stunde.stunde
+
+relationship 3e6c2d7e-bdbc-4950-9ccb-c7d503d946c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_bonposition.zeitstempel
+	toColumn: LocalDateTable_689ad84d-5cb5-4a5b-8f77-6a105504708a.Date
+
+relationship 6819a543-dcea-41f6-83a8-5bc30236a125
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_lieferung.bestelldatum
+	toColumn: LocalDateTable_bd38c81e-de21-4c22-9e5e-de9cb6795f27.Date
+
+relationship f9da9b1a-ac15-4542-9787-d9dc12b96c15
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_lieferung.lieferdatum
+	toColumn: LocalDateTable_a935cf01-3d70-40b6-abb0-95365024e974.Date
+
+relationship 15d2dc25-c5ce-4e34-aebe-1f46e5f51c51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_lieferung.rechnungsdatum
+	toColumn: LocalDateTable_5f0d7b85-c393-4e8b-b3b3-a9f73ddc8da5.Date
+
+relationship c4571d7a-3c5b-4ab2-a277-a973d4143bbd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_aktion.valid_from
+	toColumn: LocalDateTable_812ac581-8f83-49b1-95c2-12da6828a201.Date
+
+relationship 38289fda-3e53-4a39-be25-178e47eb2983
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_aktion.valid_to
+	toColumn: LocalDateTable_ac555c07-b51f-4558-bae6-914e468e0770.Date
+
+relationship 07d0df82-5220-4175-be08-d36ec678c01f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_app_kunde.registration_date
+	toColumn: LocalDateTable_aec142db-ced7-40a9-824f-32853aae09e3.Date
+
+relationship b1932399-8625-4388-b43a-fa01b495d853
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_datum.datum
+	toColumn: LocalDateTable_6f0a0a49-9c86-4879-b352-da047eeb37bf.Date
+

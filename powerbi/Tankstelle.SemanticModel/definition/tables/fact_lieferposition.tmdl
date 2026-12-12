@@ -1,0 +1,111 @@
+table fact_lieferposition
+	lineageTag: 6668602b-f0c2-45e0-8e76-035444f91ee0
+
+	column delivery_id
+		dataType: string
+		lineageTag: 0c48ffca-766b-4144-bdf9-e77523bcb084
+		summarizeBy: none
+		sourceColumn: delivery_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 32d18fe7-499e-40bf-80ac-c32e3c1f4344
+		summarizeBy: none
+		sourceColumn: delivery_line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_id
+		dataType: string
+		lineageTag: 0779637a-df28-4fdc-a283-b6be47f1fb48
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column datum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: bab4233c-562e-4b49-8d4b-a449f1542978
+		summarizeBy: none
+		sourceColumn: datum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: string
+		lineageTag: 87d469a8-7dad-48a9-b6e1-4ebf99d189b2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column menge_bestellt
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e042229a-0857-444e-842a-fc3f3ef069bc
+		summarizeBy: none
+		sourceColumn: menge_bestellt
+
+		annotation SummarizationSetBy = Automatic
+
+	column menge_geliefert
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40e66525-ce88-453e-b0de-ac3a883bfaf4
+		summarizeBy: none
+		sourceColumn: menge_geliefert
+
+		annotation SummarizationSetBy = Automatic
+
+	column warenwert_netto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d1d21b56-7b03-4d9e-995f-f5999e427a9a
+		summarizeBy: none
+		sourceColumn: warenwert_netto
+
+		annotation SummarizationSetBy = Automatic
+
+	column fracht
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f5ec2bb6-b843-485c-b10b-5d160130cfb5
+		summarizeBy: none
+		sourceColumn: fracht
+
+		annotation SummarizationSetBy = Automatic
+
+	column einstand_inkl_fracht
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eb57b134-624f-4c1b-91d1-e9db52df30bc
+		summarizeBy: none
+		sourceColumn: einstand_inkl_fracht
+
+		annotation SummarizationSetBy = Automatic
+
+	column produkt_zugeordnet
+		dataType: boolean
+		lineageTag: ef7af68b-111a-4ab7-999a-773a3e8dc9f6
+		summarizeBy: none
+		sourceColumn: produkt_zugeordnet
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_lieferposition = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\fact_lieferposition.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"delivery_id", type text}, {"delivery_line_number", Int64.Type}, {"station_id", type text}, {"datum", type date}, {"product_id", type text}, {"menge_bestellt", type number}, {"menge_geliefert", type number}, {"warenwert_netto", type number}, {"fracht", type number}, {"einstand_inkl_fracht", type number}, {"produkt_zugeordnet", type logical}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

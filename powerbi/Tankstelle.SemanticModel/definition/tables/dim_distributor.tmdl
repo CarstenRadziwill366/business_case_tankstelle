@@ -1,0 +1,30 @@
+table dim_distributor
+	lineageTag: 89e9cf20-6c96-40d8-bc95-50dc9e14954f
+
+	column distributor_id
+		dataType: string
+		lineageTag: 625e66d4-9426-41ec-84d8-2e11a3a68c73
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column distributor_name
+		dataType: string
+		lineageTag: 18215e5f-69c3-48ba-830c-b483131cdfd7
+		summarizeBy: none
+		sourceColumn: distributor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_distributor = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_distributor.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"distributor_id", type text}, {"distributor_name", type text}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

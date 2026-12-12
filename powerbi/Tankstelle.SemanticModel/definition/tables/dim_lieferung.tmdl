@@ -1,0 +1,103 @@
+table dim_lieferung
+	lineageTag: 7aa0443c-2492-4e2b-8228-e7b9156464b8
+
+	column delivery_id
+		dataType: string
+		lineageTag: 0d3a0c33-27d3-4692-9b93-bb2fdeb9d6b0
+		summarizeBy: none
+		sourceColumn: delivery_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: d52c63c8-a007-457d-ab30-202b919b87db
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column distributor_id
+		dataType: string
+		lineageTag: 4baa9d00-823a-44ef-831f-e7429087a5f3
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column bestelldatum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: fe03dca8-be4e-4d1a-af48-70902cd7cc53
+		summarizeBy: none
+		sourceColumn: bestelldatum
+
+		variation Variation
+			isDefault
+			relationship: 6819a543-dcea-41f6-83a8-5bc30236a125
+			defaultHierarchy: LocalDateTable_bd38c81e-de21-4c22-9e5e-de9cb6795f27.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column lieferdatum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: f91f9b48-d9e0-4ea4-8b06-a9e63051b573
+		summarizeBy: none
+		sourceColumn: lieferdatum
+
+		variation Variation
+			isDefault
+			relationship: f9da9b1a-ac15-4542-9787-d9dc12b96c15
+			defaultHierarchy: LocalDateTable_a935cf01-3d70-40b6-abb0-95365024e974.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rechnungsdatum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: d3d596b4-aed2-4f01-9599-8a6b6be11b54
+		summarizeBy: none
+		sourceColumn: rechnungsdatum
+
+		variation Variation
+			isDefault
+			relationship: 15d2dc25-c5ce-4e34-aebe-1f46e5f51c51
+			defaultHierarchy: LocalDateTable_5f0d7b85-c393-4e8b-b3b3-a9f73ddc8da5.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: c3faf055-b165-4b71-8631-051521d35847
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column lieferzeit_tage
+		dataType: int64
+		formatString: 0
+		lineageTag: 86ef455a-9c9c-4862-8bad-e32fe6c0b608
+		summarizeBy: sum
+		sourceColumn: lieferzeit_tage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_lieferung = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_lieferung.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"delivery_id", type text}, {"supplier_id", type text}, {"distributor_id", type text}, {"bestelldatum", type date}, {"lieferdatum", type date}, {"rechnungsdatum", type date}, {"status", type text}, {"lieferzeit_tage", Int64.Type}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

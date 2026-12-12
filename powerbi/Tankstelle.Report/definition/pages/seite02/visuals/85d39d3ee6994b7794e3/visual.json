@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "85d39d3ee6994b7794e3",
+  "position": {
+    "x": 430,
+    "y": 195,
+    "z": 0,
+    "height": 250,
+    "width": 830
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_stunde"
+                    }
+                  },
+                  "Property": "stunde"
+                }
+              },
+              "queryRef": "dim_stunde.stunde",
+              "nativeQueryRef": "stunde",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Anteil Bons je Stunde %"
+                }
+              },
+              "queryRef": "_Kennzahlen.Anteil Bons je Stunde %",
+              "nativeQueryRef": "Anteil Bons je Stunde %",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_stunde"
+                  }
+                },
+                "Property": "stunde"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Anteil Bons je Stunde – Glocke um 14 Uhr, Sprung um 23 Uhr (EK-09)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

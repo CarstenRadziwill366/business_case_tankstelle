@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "eb93fb486995410a8291",
+  "position": {
+    "x": 20,
+    "y": 85,
+    "z": 0,
+    "height": 410,
+    "width": 820
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_stunde"
+                    }
+                  },
+                  "Property": "stunde"
+                }
+              },
+              "queryRef": "dim_stunde.stunde",
+              "nativeQueryRef": "stunde",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_bonposition"
+                    }
+                  },
+                  "Property": "Bereich"
+                }
+              },
+              "queryRef": "fact_bonposition.Bereich",
+              "nativeQueryRef": "Bereich",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Rohertrag je Station-Stunde"
+                }
+              },
+              "queryRef": "_Kennzahlen.Rohertrag je Station-Stunde",
+              "nativeQueryRef": "Rohertrag je Station-Stunde",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_stunde"
+                  }
+                },
+                "Property": "stunde"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rohertrag je Station und Stunde nach Bereich (EK-33)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "225e8c1f6a4226a67c5d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_stunde"
+              }
+            },
+            "Property": "stunde"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b2bb6918201252999068",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_bonposition"
+              }
+            },
+            "Property": "Bereich"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cd4251f7f50d474fbfbf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kennzahlen"
+              }
+            },
+            "Property": "Rohertrag je Station-Stunde"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "fa38acefb4f2482e981c",
+  "position": {
+    "x": 840,
+    "y": 85,
+    "z": 0,
+    "height": 300,
+    "width": 420
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_station"
+                    }
+                  },
+                  "Property": "shop_size_sqm"
+                }
+              },
+              "queryRef": "dim_station.shop_size_sqm",
+              "nativeQueryRef": "shop_size_sqm",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Shop-Rohertrag je Station (Jahr)"
+                }
+              },
+              "queryRef": "_Kennzahlen.Shop-Rohertrag je Station (Jahr)",
+              "nativeQueryRef": "Shop-Rohertrag je Station (Jahr)",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_station"
+                  }
+                },
+                "Property": "shop_size_sqm"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Shop-Rohertrag je Station und Jahr nach Fläche (EK-36)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1034b8854e1ad56738dd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_station"
+              }
+            },
+            "Property": "shop_size_sqm"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1bf6fd7121946459a6fa",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kennzahlen"
+              }
+            },
+            "Property": "Shop-Rohertrag je Station (Jahr)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

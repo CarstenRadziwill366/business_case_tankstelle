@@ -1,0 +1,76 @@
+table dim_datum
+	lineageTag: 332e5796-55ff-4512-b7e3-a14ba84124f7
+
+	column datum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 43906c51-e690-4948-8f33-4e2b0421c482
+		summarizeBy: none
+		sourceColumn: datum
+
+		variation Variation
+			isDefault
+			relationship: b1932399-8625-4388-b43a-fa01b495d853
+			defaultHierarchy: LocalDateTable_6f0a0a49-9c86-4879-b352-da047eeb37bf.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column monat
+		dataType: string
+		lineageTag: cc539745-6e43-4153-a1b3-c3e0cd838bcb
+		summarizeBy: none
+		sourceColumn: monat
+
+		annotation SummarizationSetBy = Automatic
+
+	column kw
+		dataType: int64
+		formatString: 0
+		lineageTag: f240b5fa-cdb6-4c01-9f48-4143bf3e7c6a
+		summarizeBy: sum
+		sourceColumn: kw
+
+		annotation SummarizationSetBy = Automatic
+
+	column wochentag
+		dataType: string
+		lineageTag: fff756c3-6f12-47ca-bb79-84d840a5fd99
+		summarizeBy: none
+		sourceColumn: wochentag
+		sortByColumn: wochentag_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column wochenende
+		dataType: boolean
+		lineageTag: e8e753b1-e480-4bd7-a917-63dbed181ffb
+		summarizeBy: none
+		sourceColumn: wochenende
+
+		annotation SummarizationSetBy = Automatic
+
+	column wochentag_nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 62ee76dd-f006-440b-8817-c108985b52d2
+		summarizeBy: sum
+		sourceColumn: wochentag_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_datum = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_datum.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"datum", type date}, {"monat", type text}, {"kw", Int64.Type}, {"wochentag", type text}, {"wochenende", type logical}}),
+				    OhneTag = Table.RemoveColumns(Typen, {"wochentag"}),
+				    NameDe = Table.AddColumn(OhneTag, "wochentag", each Date.DayOfWeekName([datum], "de-DE"), type text),
+				    NrDe = Table.AddColumn(NameDe, "wochentag_nr", each Date.DayOfWeek([datum], Day.Monday) + 1, Int64.Type)
+				in
+				    NrDe
+
+	annotation PBI_ResultType = Table
+

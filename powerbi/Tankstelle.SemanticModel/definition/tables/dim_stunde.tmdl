@@ -1,0 +1,31 @@
+table dim_stunde
+	lineageTag: 6d371053-612d-4c05-9ec5-2367cb624f7e
+
+	column stunde
+		dataType: int64
+		formatString: 0
+		lineageTag: ae2249dc-f533-46b1-9b01-0958a5681522
+		summarizeBy: none
+		sourceColumn: stunde
+
+		annotation SummarizationSetBy = Automatic
+
+	column tageszeit
+		dataType: string
+		lineageTag: c1c8b434-7df9-49e2-aef6-9257fad4438b
+		summarizeBy: none
+		sourceColumn: tageszeit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stunde = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_stunde.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"stunde", Int64.Type}, {"tageszeit", type text}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

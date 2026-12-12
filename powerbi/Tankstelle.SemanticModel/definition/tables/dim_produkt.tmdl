@@ -1,0 +1,71 @@
+table dim_produkt
+	lineageTag: 759c3a55-768e-426d-8cf0-b470354824f1
+
+	column product_id
+		dataType: string
+		lineageTag: 8f999cbd-79f6-4c10-963e-880524e2802e
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 769db447-bee4-4ad9-9b5c-9209cbf165cb
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group
+		dataType: string
+		lineageTag: a8aa38d6-7cbc-4f31-9192-c2f878d12d3c
+		summarizeBy: none
+		sourceColumn: product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category
+		dataType: string
+		lineageTag: bf2a9ce3-ebde-4b17-8777-467d22c97152
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_subcategory
+		dataType: string
+		lineageTag: 1dcd2a01-4fde-430c-b2aa-0e7544c45acd
+		summarizeBy: none
+		sourceColumn: product_subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_type
+		dataType: string
+		lineageTag: fbe413be-0daf-4eda-829f-c727d37c675c
+		summarizeBy: none
+		sourceColumn: brand_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column uvp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a34c7ebf-ad80-4f58-9d1d-f9d4043f2b03
+		summarizeBy: none
+		sourceColumn: uvp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produkt = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_produkt.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"product_id", type text}, {"product_name", type text}, {"product_group", type text}, {"product_category", type text}, {"product_subcategory", type text}, {"brand_type", type text}, {"uvp", type number}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

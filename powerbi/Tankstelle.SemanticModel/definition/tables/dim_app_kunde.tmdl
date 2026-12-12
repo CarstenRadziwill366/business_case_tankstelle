@@ -1,0 +1,54 @@
+table dim_app_kunde
+	lineageTag: 764f4809-8c82-4a3d-a614-a3954dd30533
+
+	column app_customer_id
+		dataType: string
+		lineageTag: 16bfead3-0e6f-4146-8ee4-c1a430a00146
+		summarizeBy: none
+		sourceColumn: app_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_date
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 3b2de7bd-c164-4498-8a17-aa3ab6383114
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		variation Variation
+			isDefault
+			relationship: 07d0df82-5220-4175-be08-d36ec678c01f
+			defaultHierarchy: LocalDateTable_aec142db-ced7-40a9-824f-32853aae09e3.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column home_region
+		dataType: string
+		lineageTag: 83068ab5-8fe8-49c0-b3f0-f0f01078cd95
+		summarizeBy: none
+		sourceColumn: home_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_segment
+		dataType: string
+		lineageTag: 1983e591-f967-4f55-b575-526f1368baa7
+		summarizeBy: none
+		sourceColumn: value_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_app_kunde = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_app_kunde.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"app_customer_id", type text}, {"registration_date", type date}, {"home_region", type text}, {"value_segment", type text}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "a18e2c729b0046448f8c",
+  "position": {
+    "x": 850,
+    "y": 85,
+    "z": 0,
+    "height": 410,
+    "width": 410
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_stunde"
+                    }
+                  },
+                  "Property": "stunde"
+                }
+              },
+              "queryRef": "dim_stunde.stunde",
+              "nativeQueryRef": "stunde",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_station"
+                    }
+                  },
+                  "Property": "opening_model"
+                }
+              },
+              "queryRef": "dim_station.opening_model",
+              "nativeQueryRef": "opening_model",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Anteil Bons je Stunde %"
+                }
+              },
+              "queryRef": "_Kennzahlen.Anteil Bons je Stunde %",
+              "nativeQueryRef": "Anteil Bons je Stunde %",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_stunde"
+                  }
+                },
+                "Property": "stunde"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Anteil Bons je Stunde nach Öffnungsmodell – deckungsgleich (EK-33)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "36c9e539a64ef6c3c31f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_stunde"
+              }
+            },
+            "Property": "stunde"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "60739b583ae16648ac86",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_station"
+              }
+            },
+            "Property": "opening_model"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "722650964f51bcb89777",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kennzahlen"
+              }
+            },
+            "Property": "Anteil Bons je Stunde %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+table dim_lieferant
+	lineageTag: dc304885-a8d6-4e80-a48d-05e2f6c686b8
+
+	column supplier_id
+		dataType: string
+		lineageTag: 7492d8cf-4481-4cb2-be47-1181ec62c90e
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_type
+		dataType: string
+		lineageTag: 8b5c9da8-c6e8-45eb-95cb-1634029805ca
+		summarizeBy: none
+		sourceColumn: supplier_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column unknown_supplier_flag
+		dataType: boolean
+		lineageTag: d91fc386-28bc-4a90-b89a-3280d5100262
+		summarizeBy: none
+		sourceColumn: unknown_supplier_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_lieferant = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_lieferant.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"supplier_id", type text}, {"supplier_type", type text}, {"unknown_supplier_flag", type logical}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

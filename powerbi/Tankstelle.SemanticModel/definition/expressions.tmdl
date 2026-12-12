@@ -1,0 +1,6 @@
+/// Projektordner mit data\model und reports – bei anderem Pfad hier oder in Power Query (Parameter) ändern
+expression ProjektOrdner = "D:\Projekte\business_case_tankstelle\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: aec59812-48f7-40bd-a289-f61c1b8bf20a
+
+	annotation PBI_ResultType = Text
+

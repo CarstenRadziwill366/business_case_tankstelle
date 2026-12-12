@@ -1,0 +1,98 @@
+table dim_station
+	lineageTag: 9557910b-4d39-4e69-ba5c-0ede5ce321dd
+
+	column station_id
+		dataType: string
+		lineageTag: 928765cd-32c1-42b3-9366-48506fb1d065
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_code
+		dataType: string
+		lineageTag: 0f232abd-2283-48b6-b1c5-7638794fb653
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 3c59b6de-c087-4ceb-916e-f0684fd37dda
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_type
+		dataType: string
+		lineageTag: fc1c085d-96a5-417a-99f4-c728e30f2107
+		summarizeBy: none
+		sourceColumn: station_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column shop_size_sqm
+		dataType: int64
+		formatString: 0
+		lineageTag: 12a5e761-07bc-4928-82e9-576f2fa06e02
+		summarizeBy: none
+		sourceColumn: shop_size_sqm
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_fuel_pumps
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bde67ec-d7d1-475c-80ac-6db4aed38c1c
+		summarizeBy: none
+		sourceColumn: number_of_fuel_pumps
+
+		annotation SummarizationSetBy = Automatic
+
+	column carwash_available
+		dataType: boolean
+		lineageTag: 0c6ad784-3ae5-4999-a47e-83791b131ba1
+		summarizeBy: none
+		sourceColumn: carwash_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column carwash_type
+		dataType: string
+		lineageTag: 1c736359-c9db-4aa3-b698-369eeaa3f2a7
+		summarizeBy: none
+		sourceColumn: carwash_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column gastro_available
+		dataType: boolean
+		lineageTag: 288436ee-84b2-4bc4-a70f-43630c02ad5a
+		summarizeBy: none
+		sourceColumn: gastro_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_model
+		dataType: string
+		lineageTag: 208c5385-42e1-407f-9901-c06dcb433226
+		summarizeBy: none
+		sourceColumn: opening_model
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_station = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_station.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"station_id", type text}, {"region_code", type text}, {"state", type text}, {"station_type", type text}, {"shop_size_sqm", Int64.Type}, {"number_of_fuel_pumps", Int64.Type}, {"carwash_available", type logical}, {"carwash_type", type text}, {"gastro_available", type logical}, {"opening_model", type text}}),
+				    Waschanlage = Table.ReplaceValue(Typen, null, "keine Anlage", Replacer.ReplaceValue, {"carwash_type"}),
+				    WaschLeer = Table.ReplaceValue(Waschanlage, "", "keine Anlage", Replacer.ReplaceValue, {"carwash_type"})
+				in
+				    WaschLeer
+
+	annotation PBI_ResultType = Table
+

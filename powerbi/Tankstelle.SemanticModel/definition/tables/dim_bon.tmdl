@@ -1,0 +1,79 @@
+table dim_bon
+	lineageTag: fa5237ee-5cff-428f-ac2b-1439253e8f3c
+
+	column receipt_id
+		dataType: string
+		lineageTag: 14821018-04a8-42a6-9797-bda9c45fb476
+		summarizeBy: none
+		sourceColumn: receipt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column app_customer_id
+		dataType: string
+		lineageTag: be472532-d89a-4a4c-a78e-e94765a1cae3
+		summarizeBy: none
+		sourceColumn: app_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zahlungsart
+		dataType: string
+		lineageTag: 38651669-e6d3-41c5-80a6-e61416f8105c
+		summarizeBy: none
+		sourceColumn: zahlungsart
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal
+		dataType: string
+		lineageTag: a3e7d821-d7a9-43ca-8e15-dc33a1faaae5
+		summarizeBy: none
+		sourceColumn: terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column ist_storno
+		dataType: boolean
+		lineageTag: 6967e227-721a-4152-bba5-a77d0f59e229
+		summarizeBy: none
+		sourceColumn: ist_storno
+
+		annotation SummarizationSetBy = Automatic
+
+	column hat_kraftstoff
+		dataType: boolean
+		lineageTag: 2dc872e7-615a-4cb2-80d8-bdfb9096a878
+		summarizeBy: none
+		sourceColumn: hat_kraftstoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column hat_shop
+		dataType: boolean
+		lineageTag: e093d70b-4e4f-416a-a7b3-71db5a12858e
+		summarizeBy: none
+		sourceColumn: hat_shop
+
+		annotation SummarizationSetBy = Automatic
+
+	column anzahl_positionen
+		dataType: int64
+		formatString: 0
+		lineageTag: 6166535e-1857-4269-8c3b-f1e97e61bb77
+		summarizeBy: none
+		sourceColumn: anzahl_positionen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_bon = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\dim_bon.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"receipt_id", type text}, {"app_customer_id", type text}, {"zahlungsart", type text}, {"terminal", type text}, {"ist_storno", type logical}, {"hat_kraftstoff", type logical}, {"hat_shop", type logical}, {"anzahl_positionen", Int64.Type}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

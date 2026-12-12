@@ -1,0 +1,86 @@
+table fact_wetter
+	lineageTag: f7810d85-d6f0-40c2-a9ae-e49b3af07284
+
+	column station_id
+		dataType: string
+		lineageTag: 1dc30d1e-74b3-4d34-9494-04440599e51b
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column datum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 0ca7c69c-6d6d-4d01-a2ee-9b259afff61e
+		summarizeBy: none
+		sourceColumn: datum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stunde
+		dataType: int64
+		formatString: 0
+		lineageTag: 89623225-5775-45c6-a13a-adbe361537f2
+		summarizeBy: none
+		sourceColumn: stunde
+
+		annotation SummarizationSetBy = Automatic
+
+	column temperatur_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40d0d179-adcf-4f91-bb87-a2105a893d56
+		summarizeBy: none
+		sourceColumn: temperatur_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column niederschlag_mm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c1639056-d891-4a3e-bbdc-4405520fa291
+		summarizeBy: none
+		sourceColumn: niederschlag_mm
+
+		annotation SummarizationSetBy = Automatic
+
+	column sonnenminuten
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e2e690d5-26b4-41d4-b602-841c06838c48
+		summarizeBy: none
+		sourceColumn: sonnenminuten
+
+		annotation SummarizationSetBy = Automatic
+
+	column bewoelkung_prozent
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1540737b-bd03-4662-9956-f69054882f76
+		summarizeBy: none
+		sourceColumn: bewoelkung_prozent
+
+		annotation SummarizationSetBy = Automatic
+
+	column wetterlage
+		dataType: string
+		lineageTag: 8185ca5a-b191-4396-bcfa-f516d26b55e7
+		summarizeBy: none
+		sourceColumn: wetterlage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_wetter = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\fact_wetter.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"station_id", type text}, {"datum", type date}, {"stunde", Int64.Type}, {"temperatur_c", type number}, {"niederschlag_mm", type number}, {"sonnenminuten", type number}, {"bewoelkung_prozent", type number}, {"wetterlage", type text}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

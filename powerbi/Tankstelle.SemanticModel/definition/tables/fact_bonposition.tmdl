@@ -1,0 +1,176 @@
+table fact_bonposition
+	lineageTag: 81aa00aa-5299-48e4-bf48-cd94a70e0dbc
+
+	column receipt_id
+		dataType: string
+		lineageTag: cc9cc99b-7f4a-41a2-a667-9a0ca423d7e5
+		summarizeBy: none
+		sourceColumn: receipt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 342d2976-0464-4565-ba61-6a89a08fc26f
+		summarizeBy: sum
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_id
+		dataType: string
+		lineageTag: cd4f5ff3-4df5-42ea-911e-f4d7ea49d45f
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column datum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: a7b185c2-1173-44e4-a59d-a38eb2157b3a
+		summarizeBy: none
+		sourceColumn: datum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stunde
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b11d884-5455-44a9-9981-ee0101d879ae
+		summarizeBy: none
+		sourceColumn: stunde
+
+		annotation SummarizationSetBy = Automatic
+
+	column zeitstempel
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm:ss
+		lineageTag: efa4796f-73a6-4940-81d8-ba65f6d7ca70
+		summarizeBy: none
+		sourceColumn: zeitstempel
+
+		variation Variation
+			isDefault
+			relationship: 3e6c2d7e-bdbc-4950-9ccb-c7d503d946c8
+			defaultHierarchy: LocalDateTable_689ad84d-5cb5-4a5b-8f77-6a105504708a.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: b34658b3-8370-492e-a6a9-ee0b0a650fa0
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_id
+		dataType: string
+		lineageTag: 790eed13-2cfe-4c56-aad8-14b58eb1cdff
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column menge
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5e42e015-7922-46b7-98e8-aa662971e3c3
+		summarizeBy: sum
+		sourceColumn: menge
+
+		annotation SummarizationSetBy = Automatic
+
+	column liter
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 67b1c807-cd9d-45b2-af5b-426db09f8e5a
+		summarizeBy: sum
+		sourceColumn: liter
+
+		annotation SummarizationSetBy = Automatic
+
+	column umsatz_brutto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0f8f9d96-4bae-405c-8b58-ee413d853ac5
+		summarizeBy: sum
+		sourceColumn: umsatz_brutto
+
+		annotation SummarizationSetBy = Automatic
+
+	column umsatz_netto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2ed1ec14-c388-40fa-8a7e-dd4ed7c1032c
+		summarizeBy: sum
+		sourceColumn: umsatz_netto
+
+		annotation SummarizationSetBy = Automatic
+
+	column nachlass_implizit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c6ad99d-2193-41cb-8dcc-eeaccc594afc
+		summarizeBy: sum
+		sourceColumn: nachlass_implizit
+
+		annotation SummarizationSetBy = Automatic
+
+	column einstand
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 08d74d21-75b4-49ce-8e8a-fb7111475f23
+		summarizeBy: sum
+		sourceColumn: einstand
+
+		annotation SummarizationSetBy = Automatic
+
+	column rohertrag
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 453ada3a-3fc8-4cf9-9975-e5c8a925d48e
+		summarizeBy: sum
+		sourceColumn: rohertrag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ist_kraftstoff
+		dataType: boolean
+		lineageTag: 90f0ab0d-8016-4de3-ac2e-3737bf63c395
+		summarizeBy: none
+		sourceColumn: ist_kraftstoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column produkt_zugeordnet
+		dataType: boolean
+		lineageTag: bbf8bf05-e9ec-4093-b9e1-b57dcfb0cd3a
+		summarizeBy: none
+		sourceColumn: produkt_zugeordnet
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Kraftstoff / Shop / Wäsche je Position (Wäsche über Produktkategorie Car wash)
+	column Bereich = IF(fact_bonposition[ist_kraftstoff], "Kraftstoff", IF(RELATED(dim_produkt[product_category]) = "Car wash", "Wäsche", "Shop"))
+		dataType: string
+		lineageTag: c345b01c-04db-4261-8a85-038b160dadbe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_bonposition = m
+		mode: import
+		source =
+				let
+				    Quelle = Parquet.Document(File.Contents(ProjektOrdner & "data\model\fact_bonposition.parquet")),
+				    Typen = Table.TransformColumnTypes(Quelle, {{"receipt_id", type text}, {"line_number", Int64.Type}, {"station_id", type text}, {"datum", type date}, {"stunde", Int64.Type}, {"zeitstempel", type datetime}, {"product_id", type text}, {"promotion_id", type text}, {"menge", type number}, {"liter", type number}, {"umsatz_brutto", type number}, {"umsatz_netto", type number}, {"nachlass_implizit", type number}, {"einstand", type number}, {"rohertrag", type number}, {"ist_kraftstoff", type logical}, {"produkt_zugeordnet", type logical}})
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "5f8f06ac44a34e8ca42f",
+  "position": {
+    "x": 950,
+    "y": 305,
+    "z": 0,
+    "height": 190,
+    "width": 310
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_bon"
+                    }
+                  },
+                  "Property": "zahlungsart"
+                }
+              },
+              "queryRef": "dim_bon.zahlungsart",
+              "nativeQueryRef": "zahlungsart",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Shopquote Tankkunden %"
+                }
+              },
+              "queryRef": "_Kennzahlen.Shopquote Tankkunden %",
+              "nativeQueryRef": "Shopquote Tankkunden %",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Shopquote je Zahlungsart (EK-22)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,76 @@
+table befunde
+	lineageTag: 63d37fce-c6a1-4b80-b8ba-478c41b09763
+
+	column pruefung
+		dataType: string
+		lineageTag: 35caf410-cab7-4171-b417-cc915d91a554
+		summarizeBy: none
+		sourceColumn: pruefung
+
+		annotation SummarizationSetBy = Automatic
+
+	column tabelle
+		dataType: string
+		lineageTag: d403382c-4c04-496d-bd33-125b8a6672b1
+		summarizeBy: none
+		sourceColumn: tabelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column anzahl
+		dataType: int64
+		formatString: 0
+		lineageTag: b7a32318-f876-4e89-9e60-3a61a9969b5a
+		summarizeBy: none
+		sourceColumn: anzahl
+
+		annotation SummarizationSetBy = Automatic
+
+	column basis
+		dataType: int64
+		formatString: 0
+		lineageTag: 842c37fa-6925-473c-aaa8-2e1f0cb58af0
+		summarizeBy: none
+		sourceColumn: basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column anteil
+		dataType: double
+		formatString: #,0.00
+		lineageTag: baf12df4-f48d-43de-a55f-077a7e39eab1
+		summarizeBy: none
+		sourceColumn: anteil
+
+		annotation SummarizationSetBy = Automatic
+
+	column beschreibung
+		dataType: string
+		lineageTag: 23c5d1e8-6785-4121-9ebc-03b65c43213a
+		summarizeBy: none
+		sourceColumn: beschreibung
+
+		annotation SummarizationSetBy = Automatic
+
+	column pruefart
+		dataType: string
+		lineageTag: 0e0bd704-bc54-4a7e-bcd7-0219fe38d78b
+		summarizeBy: none
+		sourceColumn: pruefart
+
+		annotation SummarizationSetBy = Automatic
+
+	partition befunde = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(ProjektOrdner & "reports\befunde.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Kopf = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    OhneBOM = if Table.ColumnNames(Kopf){0} = "pruefung" then Kopf else Table.RenameColumns(Kopf, {{Table.ColumnNames(Kopf){0}, "pruefung"}}),
+				    Typen = Table.TransformColumnTypes(OhneBOM, {{"pruefung", type text}, {"tabelle", type text}, {"anzahl", Int64.Type}, {"basis", Int64.Type}, {"anteil", type number}, {"beschreibung", type text}}, "en-US"),
+				    Art = Table.AddColumn(Typen, "pruefart", each let b = Text.Start([pruefung], 1) in if b = "V" then "Vollständigkeit" else if b = "U" then "Eindeutigkeit" else if b = "W" then "Wertebereiche" else if b = "K" then "Konsistenz" else if b = "R" then "Referenzen" else if b = "H" then "Kopf/Zeilen" else if b = "Z" then "Zeit/Abdeckung" else if b = "C" then "Kontrollquelle" else "Sonstige", type text)
+				in
+				    Art
+
+	annotation PBI_ResultType = Table
+

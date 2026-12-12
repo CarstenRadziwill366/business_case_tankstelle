@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2103.5191372089744,
+            "y": 544.29082079298087
+          },
+          "nodeIndex": "_Kennzahlen",
+          "nodeLineageTag": "4c87185a-514f-4b11-9143-da5a0fba4dfd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2387.5191372089744,
+            "y": 570.29082079298087
+          },
+          "nodeIndex": "befunde",
+          "nodeLineageTag": "63d37fce-c6a1-4b80-b8ba-478c41b09763",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 958.4726881127433,
+            "y": 789.20373745360712
+          },
+          "nodeIndex": "dim_aktion",
+          "nodeLineageTag": "89b0a4b0-d92f-41a6-acc4-d71d818de029",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1162.5816415859617
+          },
+          "nodeIndex": "dim_app_kunde",
+          "nodeLineageTag": "764f4809-8c82-4a3d-a614-a3954dd30533",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 330.36880350461752,
+            "y": 837.65755273103719
+          },
+          "nodeIndex": "dim_bon",
+          "nodeLineageTag": "fa5237ee-5cff-428f-ac2b-1439253e8f3c",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 802.29026658823591,
+            "y": -50
+          },
+          "nodeIndex": "dim_datum",
+          "nodeLineageTag": "332e5796-55ff-4512-b7e3-a14ba84124f7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1869.5191372089741,
+            "y": 247.1204349151717
+          },
+          "nodeIndex": "dim_distributor",
+          "nodeLineageTag": "89e9cf20-6c96-40d8-bc95-50dc9e14954f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1731.1402872535095,
+            "y": -9.2862331206404178
+          },
+          "nodeIndex": "dim_lieferant",
+          "nodeLineageTag": "dc304885-a8d6-4e80-a48d-05e2f6c686b8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1582.4089048858987,
+            "y": 195.57362808146024
+          },
+          "nodeIndex": "dim_lieferung",
+          "nodeLineageTag": "7aa0443c-2492-4e2b-8228-e7b9156464b8",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1157.2541922496348,
+            "y": 488.11377048927682
+          },
+          "nodeIndex": "dim_produkt",
+          "nodeLineageTag": "759c3a55-768e-426d-8cf0-b470354824f1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 870.268815071485,
+            "y": 227.20731691961953
+          },
+          "nodeIndex": "dim_station",
+          "nodeLineageTag": "9557910b-4d39-4e69-ba5c-0ede5ce321dd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284.601459129835,
+            "y": 475.93127404672668
+          },
+          "nodeIndex": "dim_stunde",
+          "nodeLineageTag": "6d371053-612d-4c05-9ec5-2367cb624f7e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2671.5191372089744,
+            "y": 570.29082079298087
+          },
+          "nodeIndex": "erkenntnisse",
+          "nodeLineageTag": "79e95bfb-852f-406a-9178-a007a44b53f3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 617.479375772266,
+            "y": 580.90697727740258
+          },
+          "nodeIndex": "fact_bonposition",
+          "nodeLineageTag": "81aa00aa-5299-48e4-bf48-cd94a70e0dbc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1296.9479495502328,
+            "y": 134.62261531104059
+          },
+          "nodeIndex": "fact_lieferposition",
+          "nodeLineageTag": "6668602b-f0c2-45e0-8e76-035444f91ee0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 515.90856266566357,
+            "y": 151.28126731144539
+          },
+          "nodeIndex": "fact_wetter",
+          "nodeLineageTag": "f7810d85-d6f0-40c2-a9ae-e49b3af07284",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Alle Tabellen",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Alle Tabellen",
+  "defaultDiagram": "Alle Tabellen"
+}

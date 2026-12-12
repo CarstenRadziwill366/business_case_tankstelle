@@ -1,0 +1,340 @@
+table _Kennzahlen
+	lineageTag: 4c87185a-514f-4b11-9143-da5a0fba4dfd
+
+	/// Summe Nettoumsatz aller Positionen (Stornos heben sich auf)
+	measure 'Umsatz netto' = SUM(fact_bonposition[umsatz_netto])
+		formatString: #,0 €
+		displayFolder: Basis
+		lineageTag: 001dbc91-1301-411e-92ea-1e3ed1acc9fa
+
+	/// Summe Bruttoumsatz
+	measure 'Umsatz brutto' = SUM(fact_bonposition[umsatz_brutto])
+		formatString: #,0 €
+		displayFolder: Basis
+		lineageTag: 534eec98-e475-4887-909d-443c8b4e49cc
+
+	/// Nettoumsatz minus Einstand; Positionen ohne Einstand ohne Wert (A7)
+	measure Rohertrag = SUM(fact_bonposition[rohertrag])
+		formatString: #,0 €
+		displayFolder: Basis
+		lineageTag: 53e065cc-f0c1-44e8-b894-b016c7e57046
+
+	/// Nur Positionen mit bekanntem Einstand – Basis für Margen
+	measure 'Umsatz netto mit Einstand' = CALCULATE([Umsatz netto], NOT ISBLANK(fact_bonposition[einstand]))
+		formatString: #,0 €
+		displayFolder: Basis
+		lineageTag: 7b6f65b1-8f80-46c0-b5f0-15b4001741c6
+
+	/// Rohertrag / Nettoumsatz (nur Positionen mit Einstand)
+	measure 'Marge %' = DIVIDE([Rohertrag], [Umsatz netto mit Einstand])
+		formatString: 0.0 %
+		displayFolder: Basis
+		lineageTag: c1d56572-bcef-41dd-9c85-50dd3df0d93b
+
+	/// Getankte Liter
+	measure Liter = SUM(fact_bonposition[liter])
+		formatString: #,0
+		displayFolder: Basis
+		lineageTag: 4f78e802-6bbd-44cf-9b1c-0544e05ebb6e
+
+	/// Verkaufte Stück (Shop und Wäsche)
+	measure Stück = CALCULATE(SUM(fact_bonposition[menge]), fact_bonposition[Bereich] <> "Kraftstoff")
+		formatString: #,0
+		displayFolder: Basis
+		lineageTag: baebc1b5-25cd-49a8-b367-3751fb5f461c
+
+	/// Anzahl Bons ohne Stornos
+	measure Bons = CALCULATE(DISTINCTCOUNT(fact_bonposition[receipt_id]), dim_bon[ist_storno] = FALSE())
+		formatString: #,0
+		displayFolder: Basis
+		lineageTag: ca125601-4ef9-4d7e-9259-358ae7705e3b
+
+	/// Bruttoumsatz je Bon ohne Stornos
+	measure 'Ø Bonwert brutto' = DIVIDE(CALCULATE([Umsatz brutto], dim_bon[ist_storno] = FALSE()), [Bons])
+		formatString: #,0.00
+		displayFolder: Basis
+		lineageTag: 481ac940-d14c-45f4-ad92-8f13888a7b95
+
+	/// Stationen × Tage im Filter – Nenner für Werte je Station und Tag/Stunde
+	measure Station-Tage = CALCULATE(DISTINCTCOUNT(fact_bonposition[station_id]), REMOVEFILTERS(dim_stunde), REMOVEFILTERS(fact_bonposition[Bereich])) * CALCULATE(DISTINCTCOUNT(fact_bonposition[datum]), REMOVEFILTERS(dim_stunde), REMOVEFILTERS(fact_bonposition[Bereich]))
+		formatString: #,0
+		displayFolder: Basis
+		lineageTag: fec82d02-98eb-4db6-8a30-89dd225c9b2d
+
+	measure 'Rohertrag Kraftstoff' = CALCULATE([Rohertrag], fact_bonposition[Bereich] = "Kraftstoff")
+		formatString: #,0 €
+		displayFolder: Bereiche
+		lineageTag: abe596d3-6f89-4f82-a7af-c9ef5c0eb5cb
+
+	measure 'Rohertrag Shop' = CALCULATE([Rohertrag], fact_bonposition[Bereich] = "Shop")
+		formatString: #,0 €
+		displayFolder: Bereiche
+		lineageTag: 02870ab4-3f15-41ee-aff6-ddbba09b0b52
+
+	measure 'Rohertrag Wäsche' = CALCULATE([Rohertrag], fact_bonposition[Bereich] = "Wäsche")
+		formatString: #,0 €
+		displayFolder: Bereiche
+		lineageTag: 11f9668c-ec95-47cc-9348-8d5bc6c41627
+
+	/// Anteil am Rohertrag der gewählten Bereiche (EK-01)
+	measure 'Anteil Rohertrag %' = DIVIDE([Rohertrag], CALCULATE([Rohertrag], ALLSELECTED(fact_bonposition[Bereich])))
+		formatString: 0.0 %
+		displayFolder: Bereiche
+		lineageTag: f72f6686-1771-4e1b-a497-d5eeb0cb21c6
+
+	/// Marge im Shop (EK-20)
+	measure 'Shop-Marge %' = CALCULATE([Marge %], fact_bonposition[Bereich] = "Shop")
+		formatString: 0.0 %
+		displayFolder: Bereiche
+		lineageTag: ceef27ba-f456-48a2-a8d1-ae3d557b2142
+
+	/// Verteilung der Bons über den Tag (EK-09, EK-33)
+	measure 'Anteil Bons je Stunde %' = DIVIDE([Bons], CALCULATE([Bons], REMOVEFILTERS(dim_stunde)))
+		formatString: 0.0 %
+		displayFolder: EDA
+		lineageTag: 9d8a60b5-29e2-4dce-8eb5-d11adfeb7cfa
+
+	/// Mit Stunde auf der Achse: Ø Rohertrag einer Station in dieser Stunde (EK-33)
+	measure 'Rohertrag je Station-Stunde' = DIVIDE([Rohertrag], [Station-Tage])
+		formatString: #,0.00
+		displayFolder: EDA
+		lineageTag: a763746a-790e-4694-8f30-07326df09b80
+
+	/// Absatz bezogen auf alle Bons (EK-18)
+	measure 'Stück je 1000 Bons' = DIVIDE([Stück], CALCULATE([Bons], REMOVEFILTERS(dim_produkt), REMOVEFILTERS(fact_bonposition[Bereich]))) * 1000
+		formatString: #,0.00
+		displayFolder: EDA
+		lineageTag: 2889cfbe-a596-4dce-ba0b-14af6efd625d
+
+	/// Saisonprofile je Kategorie (EK-21, EK-26)
+	measure 'Absatz-Index (Aug = 100)' = DIVIDE([Stück je 1000 Bons], CALCULATE([Stück je 1000 Bons], REMOVEFILTERS(dim_datum), dim_datum[monat] = "2026-08")) * 100
+		formatString: 0
+		displayFolder: EDA
+		lineageTag: 7fc67f33-f332-4cea-9ed0-686d3459794a
+
+	/// Ø Temperatur °C
+	measure 'Ø Temperatur' = AVERAGE(fact_wetter[temperatur_c])
+		formatString: 0.0
+		displayFolder: EDA
+		lineageTag: ffe505c7-0dad-43c7-a7e0-42d488a91531
+
+	/// Rohertrag je Liter in Cent (EK-14–EK-16)
+	measure 'Marge je Liter (ct)' = DIVIDE([Rohertrag Kraftstoff], [Liter]) * 100
+		formatString: 0.00
+		displayFolder: Kraftstoff
+		lineageTag: 1c67fb10-ff8e-4ea5-ab5b-22eea213f2f4
+
+	/// EK-15
+	measure 'Ø Verkaufspreis je Liter netto' = DIVIDE(CALCULATE([Umsatz netto], fact_bonposition[Bereich] = "Kraftstoff"), [Liter])
+		formatString: 0.000
+		displayFolder: Kraftstoff
+		lineageTag: 7a39c135-05f3-4bb8-9f9f-5985fa689bfe
+
+	/// Einstand Variante B (A4), EK-15
+	measure 'Ø Einstand je Liter' = DIVIDE(CALCULATE(SUM(fact_bonposition[einstand]), fact_bonposition[Bereich] = "Kraftstoff"), [Liter])
+		formatString: 0.000
+		displayFolder: Kraftstoff
+		lineageTag: 3ca2f64e-8024-404e-8656-838565b4b407
+
+	/// Netto-Einkaufswert je gelieferte Einheit
+	measure 'Ø Einkaufspreis je Einheit' = DIVIDE(SUM(fact_lieferposition[warenwert_netto]), SUM(fact_lieferposition[menge_geliefert]))
+		formatString: 0.000
+		displayFolder: Shop
+		lineageTag: eeb38694-6bec-4642-b664-dd09ccd84789
+
+	/// Ø Index je Produkt, Bestellmonat (EK-17)
+	measure 'Einkaufspreis-Index (Aug = 100)' = AVERAGEX(VALUES(dim_produkt[product_id]), DIVIDE([Ø Einkaufspreis je Einheit], CALCULATE([Ø Einkaufspreis je Einheit], REMOVEFILTERS(dim_datum), dim_datum[monat] = "2026-08")) * 100)
+		formatString: 0.0
+		displayFolder: Shop
+		lineageTag: c77fc6fa-7562-43f1-8c88-3ddcf3ee5316
+
+	/// Bruttopreis je Stück
+	measure 'Ø Verkaufspreis je Stück' = DIVIDE(SUM(fact_bonposition[umsatz_brutto]), SUM(fact_bonposition[menge]))
+		formatString: 0.00
+		displayFolder: Shop
+		lineageTag: 583ea386-3d13-4364-842f-b9cd552cbacd
+
+	/// Ø Index je Produkt (EK-17)
+	measure 'Verkaufspreis-Index (Aug = 100)' = AVERAGEX(VALUES(dim_produkt[product_id]), DIVIDE([Ø Verkaufspreis je Stück], CALCULATE([Ø Verkaufspreis je Stück], REMOVEFILTERS(dim_datum), dim_datum[monat] = "2026-08")) * 100)
+		formatString: 0.0
+		displayFolder: Shop
+		lineageTag: af0003f9-2b79-43a9-b762-a21b1de04a2d
+
+	/// Versteckte Nachlässe, netto (EK-19, P7)
+	measure 'Nachlass netto' = DIVIDE(SUM(fact_bonposition[nachlass_implizit]), 1.19)
+		formatString: #,0 €
+		displayFolder: Shop
+		lineageTag: 24f9823e-e12b-41ca-b06d-2293ce673d9c
+
+	/// EK-19
+	measure 'Nachlass % Shop-Rohertrag' = DIVIDE([Nachlass netto], [Rohertrag Shop])
+		formatString: 0.0 %
+		displayFolder: Shop
+		lineageTag: 5e4f1532-03c8-4b4f-a88d-578d45656a24
+
+	/// Anteil Tankbons mit Shopkauf (EK-22)
+	measure 'Shopquote Tankkunden %' = DIVIDE(CALCULATE([Bons], dim_bon[hat_kraftstoff] = TRUE(), dim_bon[hat_shop] = TRUE()), CALCULATE([Bons], dim_bon[hat_kraftstoff] = TRUE()))
+		formatString: 0.0 %
+		displayFolder: Shop
+		lineageTag: ca72f5d6-bdff-40ac-b5ba-6a7e47c4d0b6
+
+	measure 'Anteil App-Bons %' = DIVIDE(CALCULATE([Bons], NOT ISBLANK(dim_bon[app_customer_id])), [Bons])
+		formatString: 0.0 %
+		displayFolder: Shop
+		lineageTag: 62a36be8-c613-4564-85d6-9d653161ce42
+
+	/// Registriert, aber kein Bon im Zeitraum (EK-24, P12)
+	measure 'App-Kunden ohne Kauf' = COUNTROWS(dim_app_kunde) - CALCULATE(DISTINCTCOUNT(dim_bon[app_customer_id]), dim_bon[ist_storno] = FALSE(), NOT ISBLANK(dim_bon[app_customer_id]))
+		formatString: #,0
+		displayFolder: Shop
+		lineageTag: d8e274b9-0bc4-40c4-b06a-97c0a213a83e
+
+	/// Positionen mit Aktionskennzeichen (EK-25)
+	measure Aktionspositionen = CALCULATE(COUNTROWS(fact_bonposition), NOT ISBLANK(fact_bonposition[promotion_id]))
+		formatString: #,0
+		displayFolder: Aktionen
+		lineageTag: 4bc16a26-7c91-4b36-b599-8fb7455dc7c7
+
+	measure Wäschen = CALCULATE(SUM(fact_bonposition[menge]), fact_bonposition[Bereich] = "Wäsche")
+		formatString: #,0
+		displayFolder: Wäsche
+		lineageTag: a1588e72-a721-45b3-bea1-ce4b9b1feb4a
+
+	/// EK-35
+	measure 'Wäschen je Station-Tag' = DIVIDE([Wäschen], [Station-Tage])
+		formatString: 0.00
+		displayFolder: Wäsche
+		lineageTag: b6b8e45a-f329-430f-abb3-9038267d88a4
+
+	/// EK-35
+	measure 'Rohertrag je Wäsche' = DIVIDE([Rohertrag Wäsche], [Wäschen])
+		formatString: 0.00
+		displayFolder: Wäsche
+		lineageTag: af8a223c-29c6-46eb-89ec-55c1a996aa25
+
+	/// EK-28
+	measure 'Premium-Anteil Wäsche %' = DIVIDE(CALCULATE([Wäschen], dim_produkt[product_name] = "Wash Premium"), [Wäschen])
+		formatString: 0.0 %
+		displayFolder: Wäsche
+		lineageTag: b2a6f00e-2e0a-47fc-a5c0-99de57554a42
+
+	/// Hochgerechnet auf 365 Tage (EK-36)
+	measure 'Shop-Rohertrag je Station (Jahr)' = DIVIDE([Rohertrag Shop], DISTINCTCOUNT(fact_bonposition[station_id])) * DIVIDE(365, DISTINCTCOUNT(fact_bonposition[datum]))
+		formatString: #,0 €
+		displayFolder: Fläche
+		lineageTag: 33d39236-9eb7-4685-b42f-5831de10b793
+
+	/// EK-36, P16
+	measure 'Shop-Rohertrag je m² (Jahr)' = DIVIDE([Rohertrag Shop] * DIVIDE(365, DISTINCTCOUNT(fact_bonposition[datum])), SUM(dim_station[shop_size_sqm]))
+		formatString: #,0 €
+		displayFolder: Fläche
+		lineageTag: d54f8877-9506-4b02-aa9c-2cd9f4049460
+
+	measure 'Menge bestellt' = SUM(fact_lieferposition[menge_bestellt])
+		formatString: #,0
+		displayFolder: Beschaffung
+		lineageTag: 8c7cb667-4c66-4a10-b42d-609fdbf2415f
+
+	measure 'Menge geliefert' = SUM(fact_lieferposition[menge_geliefert])
+		formatString: #,0
+		displayFolder: Beschaffung
+		lineageTag: a292c2be-a1c6-4407-906c-c4ed47343bf7
+
+	measure Fehlmenge = [Menge bestellt] - [Menge geliefert]
+		formatString: #,0
+		displayFolder: Beschaffung
+		lineageTag: 4d9ac992-c8d2-484f-bccf-1ebe90080e5a
+
+	/// EK-30
+	measure 'Lieferquote %' = DIVIDE([Menge geliefert], [Menge bestellt])
+		formatString: 0.00 %
+		displayFolder: Beschaffung
+		lineageTag: 658b17c2-fc05-4cd7-8f3e-9799de4b0a09
+
+	/// EK-30
+	measure 'Frachtanteil %' = DIVIDE(SUM(fact_lieferposition[fracht]), SUM(fact_lieferposition[warenwert_netto]))
+		formatString: 0.00 %
+		displayFolder: Beschaffung
+		lineageTag: 9fac62ab-a807-4a57-8bf8-3cb3cea80089
+
+	/// EK-30
+	measure 'Ø Lieferzeit (Tage)' = AVERAGE(dim_lieferung[lieferzeit_tage])
+		formatString: 0.00
+		displayFolder: Beschaffung
+		lineageTag: 93e98e94-4886-4a40-8b25-a86250ca974b
+
+	measure 'Rohertrag je Stück' = DIVIDE([Rohertrag], CALCULATE(SUM(fact_bonposition[menge]), NOT ISBLANK(fact_bonposition[einstand])))
+		formatString: 0.00
+		displayFolder: Beschaffung
+		lineageTag: 25e1b5eb-b097-404e-8f35-82d769e5e6d9
+
+	/// Fehlmenge × Rohertrag je Stück, wenn jede Fehlmenge ein verlorener Verkauf wäre (EK-31, A12)
+	measure 'Entgangener Rohertrag (100 %)' = SUMX(VALUES(dim_produkt[product_id]), [Fehlmenge] * [Rohertrag je Stück])
+		formatString: #,0 €
+		displayFolder: Beschaffung
+		lineageTag: f9e72bd9-96a2-4fed-ac92-651f3b6dd223
+
+	/// Prüfungen aus 06_datenqualitaet
+	measure 'Anzahl Prüfungen' = COUNTROWS(befunde)
+		formatString: #,0
+		displayFolder: Datenqualität
+		lineageTag: d32e2cdf-594a-4bf8-8c26-01a240c4594c
+
+	measure 'Prüfungen mit Befund' = CALCULATE(COUNTROWS(befunde), befunde[anzahl] > 0)
+		formatString: #,0
+		displayFolder: Datenqualität
+		lineageTag: 55d09887-4f68-4c03-a19c-18cb926e27d9
+
+	/// Leer bei 0 – blendet Prüfungen ohne Befund in Tabellen aus
+	measure 'Anteil betroffen' = VAR a = SUM(befunde[anzahl]) RETURN IF(a > 0, DIVIDE(a, SUM(befunde[basis])))
+		formatString: 0.00 %
+		displayFolder: Datenqualität
+		lineageTag: f47a5ebb-c2ec-4717-b26a-ede64f7ed4f7
+
+	measure 'Anzahl Erkenntnisse' = COUNTROWS(erkenntnisse)
+		formatString: #,0
+		displayFolder: Datenqualität
+		lineageTag: 9f7cf772-ebae-4bc5-819a-a833c73938be
+
+	/// Ergebnis der Hypothese, nur Erkenntnisse aus Notebook 09
+	measure 'Ergebnis NB09' = IF(MAX(erkenntnisse[notebook]) = "09", MAX(erkenntnisse[ergebnis]))
+		displayFolder: Erkenntnisse
+		lineageTag: fc884fba-bbcd-4918-b8cd-5be5d67c25fd
+
+	/// Ergebnis der Hypothese, nur Erkenntnisse aus Notebook 10
+	measure 'Ergebnis NB10' = IF(MAX(erkenntnisse[notebook]) = "10", MAX(erkenntnisse[ergebnis]))
+		displayFolder: Erkenntnisse
+		lineageTag: c82716e9-60da-40fd-a742-0297a763bffa
+
+	/// Ergebnis der Hypothese, nur Erkenntnisse aus Notebook 11
+	measure 'Ergebnis NB11' = IF(MAX(erkenntnisse[notebook]) = "11", MAX(erkenntnisse[ergebnis]))
+		displayFolder: Erkenntnisse
+		lineageTag: 9f70b348-9b1f-4d09-97d6-4c790c0c14ae
+
+	/// Ergebnis der Hypothese, nur Erkenntnisse aus Notebook 12
+	measure 'Ergebnis NB12' = IF(MAX(erkenntnisse[notebook]) = "12", MAX(erkenntnisse[ergebnis]))
+		displayFolder: Erkenntnisse
+		lineageTag: 0bcd3691-99a2-4d43-a83b-de0a594313a8
+
+	/// Ergebnis der Hypothese, nur Erkenntnisse aus Notebook 13
+	measure 'Ergebnis NB13' = IF(MAX(erkenntnisse[notebook]) = "13", MAX(erkenntnisse[ergebnis]))
+		displayFolder: Erkenntnisse
+		lineageTag: a26277c2-b5ef-44fd-a000-4fdbd2b6eec6
+
+	/// Ergebnis der Hypothese, nur Erkenntnisse aus Notebook 14
+	measure 'Ergebnis NB14' = IF(MAX(erkenntnisse[notebook]) = "14", MAX(erkenntnisse[ergebnis]))
+		displayFolder: Erkenntnisse
+		lineageTag: 9f1a88f9-9080-4599-b804-f6b68a890d5b
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: b73f0df7-90a6-4f6e-b788-f02c8db9f9ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Kennzahlen = calculated
+		mode: import
+		source = {0}
+

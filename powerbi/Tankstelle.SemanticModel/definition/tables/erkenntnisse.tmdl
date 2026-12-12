@@ -1,0 +1,72 @@
+table erkenntnisse
+	lineageTag: 79e95bfb-852f-406a-9178-a007a44b53f3
+
+	column nr
+		dataType: string
+		lineageTag: b26e9bf6-6bda-41d8-a618-c043aa01e3af
+		summarizeBy: none
+		sourceColumn: nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column notebook
+		dataType: string
+		lineageTag: 9734b060-2638-4c8a-921e-04337b4d4102
+		summarizeBy: none
+		sourceColumn: notebook
+
+		annotation SummarizationSetBy = Automatic
+
+	column ergebnis
+		dataType: string
+		lineageTag: 88672b4e-1cb7-40f0-a683-6282e82faf2c
+		summarizeBy: none
+		sourceColumn: ergebnis
+
+		annotation SummarizationSetBy = Automatic
+
+	column titel
+		dataType: string
+		lineageTag: 72637469-c9b1-43e1-9057-299e2eae9484
+		summarizeBy: none
+		sourceColumn: titel
+
+		annotation SummarizationSetBy = Automatic
+
+	column hypothese
+		dataType: string
+		lineageTag: bbead88e-6184-4576-b855-82dd3f9d6797
+		summarizeBy: none
+		sourceColumn: hypothese
+
+		annotation SummarizationSetBy = Automatic
+
+	column erkenntnis
+		dataType: string
+		lineageTag: 0bc6610d-1584-414e-9b49-7c29086c89e8
+		summarizeBy: none
+		sourceColumn: erkenntnis
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedeutung
+		dataType: string
+		lineageTag: ff878a28-33cf-4399-abd9-f1edc467d9e8
+		summarizeBy: none
+		sourceColumn: bedeutung
+
+		annotation SummarizationSetBy = Automatic
+
+	partition erkenntnisse = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(ProjektOrdner & "reports\erkenntnisse.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Kopf = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    OhneBOM = if Table.ColumnNames(Kopf){0} = "nr" then Kopf else Table.RenameColumns(Kopf, {{Table.ColumnNames(Kopf){0}, "nr"}}),
+				    Typen = Table.TransformColumnTypes(OhneBOM, {{"nr", type text}, {"notebook", type text}, {"ergebnis", type text}, {"titel", type text}, {"hypothese", type text}, {"erkenntnis", type text}, {"bedeutung", type text}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

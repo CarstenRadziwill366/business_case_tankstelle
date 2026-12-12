@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "f8af6e4df9a64b56965e",
+  "position": {
+    "x": 20,
+    "y": 505,
+    "z": 0,
+    "height": 205,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "erkenntnisse"
+                    }
+                  },
+                  "Property": "nr"
+                }
+              },
+              "queryRef": "erkenntnisse.nr",
+              "nativeQueryRef": "nr",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "erkenntnisse"
+                    }
+                  },
+                  "Property": "titel"
+                }
+              },
+              "queryRef": "erkenntnisse.titel",
+              "nativeQueryRef": "titel",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "erkenntnisse"
+                    }
+                  },
+                  "Property": "hypothese"
+                }
+              },
+              "queryRef": "erkenntnisse.hypothese",
+              "nativeQueryRef": "hypothese",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Ergebnis NB10"
+                }
+              },
+              "queryRef": "_Kennzahlen.Ergebnis NB10",
+              "nativeQueryRef": "Ergebnis NB10",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "erkenntnisse"
+                  }
+                },
+                "Property": "nr"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Erkenntnisse Notebook 10 (Hypothese → Ergebnis)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

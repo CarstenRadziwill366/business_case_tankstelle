@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "769c2816418d4866b207",
+  "position": {
+    "x": 19.968798751950075,
+    "y": 205.0130005200208,
+    "z": 0,
+    "height": 499.88559542381694,
+    "width": 420.01040041601664
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "befunde"
+                    }
+                  },
+                  "Property": "pruefart"
+                }
+              },
+              "queryRef": "befunde.pruefart",
+              "nativeQueryRef": "pruefart",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Anzahl Prüfungen"
+                }
+              },
+              "queryRef": "_Kennzahlen.Anzahl Prüfungen",
+              "nativeQueryRef": "Anzahl Prüfungen",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Prüfungen mit Befund"
+                }
+              },
+              "queryRef": "_Kennzahlen.Prüfungen mit Befund",
+              "nativeQueryRef": "Prüfungen mit Befund",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Prüfungen und Befunde je Prüfart'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9a3af824dd63c961d59b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "befunde"
+              }
+            },
+            "Property": "pruefart"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "040b3d0807150f7cb6d2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kennzahlen"
+              }
+            },
+            "Property": "Anzahl Prüfungen"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6e389062b7ab5778e4ba",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kennzahlen"
+              }
+            },
+            "Property": "Prüfungen mit Befund"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "60b58d825c8f4061b8fd",
+  "position": {
+    "x": 20,
+    "y": 85,
+    "z": 0,
+    "height": 300,
+    "width": 400
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_station"
+                    }
+                  },
+                  "Property": "carwash_type"
+                }
+              },
+              "queryRef": "dim_station.carwash_type",
+              "nativeQueryRef": "carwash_type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Wäschen je Station-Tag"
+                }
+              },
+              "queryRef": "_Kennzahlen.Wäschen je Station-Tag",
+              "nativeQueryRef": "Wäschen je Station-Tag",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wäschen je Station-Tag nach Anlagentyp (EK-35)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4a8f49d834e1f4295353",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_station"
+              }
+            },
+            "Property": "carwash_type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cba930bc89364bb7a368",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kennzahlen"
+              }
+            },
+            "Property": "Wäschen je Station-Tag"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
