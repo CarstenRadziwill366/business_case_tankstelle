@@ -11,6 +11,7 @@
 | A6 | line_value_gross ist der tatsächlich bezahlte Betrag (maßgeblich für Umsatz), nicht Menge × Stückpreis | Befund K5c–K5e: ~4 % der Shopzeilen mit 5/10 % Nachlass ohne Rabattkennzeichnung | Umsatz/Marge leicht über- oder unterschätzt; Bestätigung über Abgleich Bonkopf vs. Summe Bonzeilen (Prüfblock 5) | bestätigt durch H3/H3b |
 | A7 | Fracht (freight_cost) kommt zum Warenwert hinzu: Einstandskosten = net_line_value + freight_cost | Befund K9a: Fracht ist nicht im Zeilenwert enthalten | Shopmarge (E2) zu hoch, falls Fracht unberücksichtigt bleibt |
 | A8 | purchase_unit wird ignoriert; Einkaufspreis und -menge gelten je Stück | Alle 426 Produkte in „case“ und „piece“ geliefert, Preis identisch, Mengen gleich groß; Einkaufspreis plausibel unter Netto-Verkaufspreis | Shop-Einstand wäre bei echten Kartons um Faktor Kartongröße falsch |
+| A9 | Szenarien Kraftstoff: Menge je Tankung bleibt beim Sortenwechsel gleich; Marge je Liter der Zielsorte unverändert; Preisszenario ohne Mengenreaktion (Obergrenze) plus Verlustschwelle; Hochrechnung 4 Monate → Jahr × 365/122 (Aug–Nov als repräsentativ angenommen). **Herleitung der Stufen:** Reichweite App-Coupon aus den Daten (8 % der Liter). Annahmequoten 10/25/40 % und Wechselanteile 5/10/20 % **ohne externe Quelle frei gewählt** als niedrige/mittlere/hohe Stufe zur Sensitivität – keine Aussage über die tatsächliche Wirkung. Preisstufen +0,5/+1/+2 ct bewusst klein gewählt: an einer Tankstelle schwankt der Preis laut Statista ohnehin um bis zu 10 ct je Tag | keine Preiselastizität und keine Wechselquoten in den Daten (EK-15, EK-16) | Potenziale P9/P10 über- oder unterschätzt; deshalb Spannen und Pilot-Empfehlung |
 
 ## Grenzen (G)
 | Nr | Grenze | Folge für die Analyse |
@@ -27,6 +28,7 @@
 | G10 | Wäschen unabhängig von der Ausstattung verteilt (Stationen ohne Anlage verkaufen Wäschen, BE001/BE002 mit Anlage ohne Verkauf; Befunde K17/K18) | Keine Stationsvergleiche bei Wäschen, keine Ausbauempfehlung für Waschanlagen; Marge je Wäsche auswertbar |
 | G11 | Stationen nahezu homogen; Stationstyp, Bundesland, Öffnungsmodell erklären kaum Unterschiede (EK-05) | Benchmarking zwischen Stationen liefert kaum Potenzial; Fokus auf Muster innerhalb der Stationen und Szenarien |
 | G12 | Öffnungsmodell („24x7“ / „extended“) zeigt sich nicht in den Verkäufen – auch „extended“-Stationen verkaufen nachts (EK-07) | Öffnungszeiten-Potenzial nur als Szenario (Nachtertrag × Kostenannahme), keine Bestätigung aus den Daten |
+| G13 | Kraftstoffpreise konstant, Einstandspreise täglich zufällig ohne Zusammenhang zum Vortag; kein Preismuster innerhalb des Tages (12-Uhr-Regel nicht abgebildet) (EK-14, EK-15) | Keine Preiselastizität und keine Kostenweitergabe schätzbar; Preispotenziale nur als Szenario mit Annahme konstanter Menge |
 
 ## Datenwünsche (D)
 | Nr | Benötigte Daten | Wofür |

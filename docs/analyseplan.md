@@ -26,7 +26,7 @@ Temperatureinfluss auf den Shop-Mix (EK-12).
 | Standortmodell | in alter Form nicht | Stationsmerkmale erklären nichts (EK-05, EK-11) | ersetzt durch die zwei Modelle unten |
 
 ## Analytische Modelle („belastbares Modell“ laut Aufgabe)
-1. **Kostenweitergabe-Modell Kraftstoff (E1):** Wie stark und wie schnell folgen Verkaufspreise den Einstandspreisen, je Region? Erklärt EK-06, beziffert P4.
+1. ~~Kostenweitergabe-Modell Kraftstoff (E1)~~ **entfällt:** Verkaufspreise konstant, Einstand zufällig, Weitergabequote 0 (EK-15). Kraftstoff stattdessen über Sortenmix (Marge je Sorte) und Preisszenarien bewerten.
 2. **Temperatur-Nachfrage-Modell Shop (E2, P6):** Absatz temperaturabhängiger Kategorien in Abhängigkeit von der Temperatur, bereinigt um die Saison → Prognose für Bestands-/Frischeplanung.
 
 ## Reihenfolge der Notebooks
